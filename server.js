@@ -10,6 +10,9 @@ require("dotenv").config();
 
 const app = express();
 
+// Render reverse proxy configuration
+app.set("trust proxy", 1);
+
 app.use(helmet());
 app.use(express.json({ limit: "20kb" }));
 
@@ -299,7 +302,6 @@ async function startServer() {
     throw new Error("DATABASE_URL and JWT_SECRET are required.");
   }
 
-  // Create the members table automatically if it does not exist.
   await pool.query(`
     CREATE TABLE IF NOT EXISTS users (
       id BIGSERIAL PRIMARY KEY,
