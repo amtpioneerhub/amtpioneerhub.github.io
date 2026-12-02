@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10152b">
+<meta name="description" content="AMT Pioneer Hub - Connect, Share and Build with the AMT Community.">
+<title>AMT Pioneer Hub | AMT Community</title>
+
+<style>
+:root {
+  --bg:#0b1020;
+  --panel:#151d35;
+  --panel2:#1b2743;
+  --purple:#8055ef;
+  --cyan:#36d6dc;
+  --text:#f4f6ff;
+  --muted:#a7b1ca;
+  --border:#293655;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+button,a{font:inherit}
+a{color:inherit;text-decoration:none}
+.topbar{
+  position:sticky;top:0;z-index:10;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 5%;
+  background:#10172c;
+  border-bottom:1px solid var(--border);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo{
+  width:42px;height:42px;border-radius:13px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--purple),var(--cyan));
+  color:white;font-size:17px;font-weight:900;
+}
+.brand small{display:block;color:var(--cyan);font-size:10px;letter-spacing:2px;margin-top:3px}
+.menu{display:flex;gap:20px;color:var(--muted);font-size:14px}
+.menu a:hover{color:white}
+.hero{
+  padding:65px 7% 55px;
+  background:
+    radial-gradient(ellipse at 80% 20%,#5537a655,transparent 45%),
+    radial-gradient(ellipse at 15% 90%,#167d9660,transparent 40%),
+    #10172c;
+  text-align:center;
+}
+.eyebrow{
+  color:var(--cyan);font-size:12px;
+  letter-spacing:3px;font-weight:bold;
+}
+.hero h1{
+  font-size:clamp(35px,7vw,65px);
+  line-height:1.08;margin:20px auto;
+  max-width:850px;
+}
+.hero h1 span{
+  background:linear-gradient(90deg,#a78bfa,#45e3df);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{
+  color:var(--muted);line-height:1.8;
+  max-width:650px;margin:0 auto 28px;
+}
+.primary{
+  display:inline-block;padding:14px 24px;
+  border-radius:12px;background:linear-gradient(100deg,var(--purple),#4c9ce9);
+  color:white;font-weight:bold;
+}
+.secondary{
+  display:inline-block;padding:13px 22px;
+  border:1px solid #657395;border-radius:12px;
+  margin-left:8px;color:white;
+}
+.section{padding:45px 6%;max-width:1200px;margin:auto}
+.section-title{text-align:center;margin-bottom:28px}
+.section-title h2{font-size:27px;margin-bottom:8px}
+.section-title p{color:var(--muted);font-size:14px}
+.grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+.card{
+  padding:23px;background:var(--panel);
+  border:1px solid var(--border);border-radius:17px;
+}
+.card .symbol{font-size:28px}
+.card h3{margin:14px 0 8px}
+.card p{color:var(--muted);font-size:14px;line-height:1.7}
+.status{
+  display:inline-block;padding:7px 11px;
+  background:#1b3b3d;color:#75e5d9;
+  border-radius:20px;font-size:11px;font-weight:bold;
+}
+.community{
+  background:linear-gradient(130deg,#211b48,#142b43);
+  border:1px solid #493b77;border-radius:20px;
+  padding:30px;text-align:center;
+}
+.community h2{font-size:27px}
+.community p{color:var(--muted);line-height:1.7}
+.footer{
+  border-top:1px solid var(--border);
+  text-align:center;padding:28px 15px;
+  color:var(--muted);font-size:12px;line-height:1.8;
+}
+.footer strong{color:white}
+@media(max-width:700px){
+  .menu{gap:12px;font-size:12px}
+  .grid{grid-template-columns:1fr}
+  .hero{padding:50px 6%}
+  .secondary{margin:12px 0 0}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#">
+    <div class="logo">AMT</div>
+    <div>
+      AMT PIONEER HUB
+      <small>COMMUNITY NETWORK</small>
+    </div>
+  </a>
+  <nav class="menu">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#features">Features</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="eyebrow">WELCOME TO THE AMT COMMUNITY</div>
+  <h1>Connect. Share.<br><span>Build Together.</span></h1>
+  <p>
+    A community space for AMT Pioneers to connect,
+    share updates, discover projects and grow together
+    in the Alberto Marketplace ecosystem.
+  </p>
+  <a class="primary" href="#features">Explore Our Hub</a>
+  <a class="secondary" href="#about">Learn More</a>
+</section>
+
+<section class="section" id="about">
+  <div class="section-title">
+    <span class="eyebrow">OUR COMMUNITY</span>
+    <h2>More Than Just a Community</h2>
+    <p>A place to share ideas, knowledge and ecosystem updates.</p>
+  </div>
+
+  <div class="community">
+    <div style="font-size:38px">🌐</div>
+    <h2>AMT Pioneer Hub</h2>
+    <p>
+      Built to bring AMT community members together
+      through communication, collaboration and innovation.
+      Our goal is to create a welcoming digital home
+      for every Pioneer.
+    </p>
+    <span class="status">COMMUNITY WEBSITE</span>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="section-title">
+    <span class="eyebrow">WHAT'S INSIDE</span>
+    <h2>Explore the Hub</h2>
+    <p>Our planned community services and features.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <div class="symbol">👥</div>
+      <h3>Member Profiles</h3>
+      <p>Personal community profiles for AMT Pioneers.</p>
+    </article>
+
+    <article class="card">
+      <div class="symbol">📰</div>
+      <h3>Community Feed</h3>
+      <p>Share announcements, discussions and community updates.</p>
+    </article>
+
+    <article class="card">
+      <div class="symbol">💬</div>
+      <h3>Community Chat</h3>
+      <p>A planned space for members to communicate and collaborate.</p>
+    </article>
+
+    <article class="card">
+      <div class="symbol">❤️</div>
+      <h3>Likes & Comments</h3>
+      <p>Interact with posts and participate in discussions.</p>
+    </article>
+
+    <article class="card">
+      <div class="symbol">🔔</div>
+      <h3>Notifications</h3>
+      <p>Stay informed about community activity and announcements.</p>
+    </article>
+
+    <article class="card">
+      <div class="symbol">🛡️</div>
+      <h3>Community Safety</h3>
+      <p>Moderation tools and community guidelines for members.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="community">
+    <div class="eyebrow">ONE COMMUNITY • ONE VISION</div>
+    <h2>Welcome, AMT Pioneers!</h2>
+    <p>
+      Together, we build a stronger and more connected
+      AMT ecosystem.
+    </p>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <strong>AMT PIONEER HUB</strong><br>
+  Connect • Share • Build<br>
+  © <span id="year"></span> Alberto Marketplace Token Community
+  <br><br>
+  Community platform. Not an official Pi Network product.
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
