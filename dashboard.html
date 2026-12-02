@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMT Pioneer Hub</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080d1b;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #111a32;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #293957;
+}
+
+.logo {
+  color: #45d9ff;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 18px;
+  font-weight: bold;
+}
+
+.logout {
+  background: #293957;
+  color: white;
+}
+
+main {
+  max-width: 900px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+
+.welcome {
+  background: linear-gradient(130deg, #17345f, #39245e);
+  padding: 28px;
+  border-radius: 16px;
+  margin-bottom: 22px;
+}
+
+.welcome h1 {
+  margin-top: 0;
+}
+
+.panel {
+  background: #111a30;
+  border: 1px solid #293957;
+  padding: 22px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.panel h2 {
+  color: #49d9ff;
+  margin-top: 0;
+}
+
+.muted {
+  color: #aabbd8;
+  line-height: 1.6;
+}
+
+textarea {
+  width: 100%;
+  min-height: 110px;
+  background: #080f20;
+  color: white;
+  border: 1px solid #34476e;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 15px;
+  resize: vertical;
+}
+
+.publish {
+  background: #16bde5;
+  color: #061322;
+  margin-top: 12px;
+}
+
+.message {
+  color: #54e2a5;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8292af;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ AMT PIONEER HUB</div>
+  <button class="logout" id="logoutBtn">Logout</button>
+</header>
+
+<main>
+
+  <section class="welcome">
+    <h1>Welcome, Pioneer! 👋</h1>
+    <p class="muted">
+      Your community. Your voice. Our ecosystem.
+    </p>
+    <h3 id="displayName">Loading your profile...</h3>
+  </section>
+
+  <section class="panel">
+    <h2>Community Feed</h2>
+    <p class="muted">
+      Welcome to the official AMT Pioneer community.
+      Connect with fellow Pioneers and stay updated.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>Create a Post</h2>
+    <textarea
+      id="postText"
+      maxlength="2000"
+      placeholder="What's happening, Pioneer?"
+    ></textarea>
+
+    <button class="publish" id="postBtn">
+      Publish Post
+    </button>
+
+    <p class="message" id="message"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Latest Community Posts</h2>
+    <div id="feed">
+      <p class="muted">
+        The community feed will appear here once posting
+        is connected to our database.
+      </p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Pioneer Hub Features</h2>
+    <p class="muted">
+      ✓ Pioneer Profiles<br>
+      ✓ Community News Feed<br>
+      ✓ Member Directory<br>
+      ✓ Likes and Comments<br>
+      ✓ Notifications<br>
+      ✓ Private Messages
+    </p>
+    <p class="muted">
+      More community features are being developed.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 AMT Pioneer Hub. Built for Pioneers.
+</footer>
+
+<script>
+const API_BASE = "https://amt-pioneer-hub.onrender.com";
+
+const token = sessionStorage.getItem("amtHubToken");
+
+let savedUser = null;
+
+try {
+  savedUser = JSON.parse(
+    sessionStorage.getItem("amtHubUser") || "null"
+  );
+} catch (error) {
+  savedUser = null;
+}
+
+function logout() {
+  sessionStorage.removeItem("amtHubToken");
+  sessionStorage.removeItem("amtHubUser");
+  window.location.href = "auth.html";
+}
+
+document.getElementById("logoutBtn")
+  .addEventListener("click", logout);
+
+if (!token) {
+  window.location.href = "auth.html";
+} else {
+  loadProfile();
+}
+
+async function loadProfile() {
+  const nameElement = document.getElementById("displayName");
+
+  if (savedUser) {
+    nameElement.textContent =
+      savedUser.displayName ||
+      savedUser.display_name ||
+      savedUser.username ||
+      "Pioneer";
+  }
+
+  try {
+    const response = await fetch(
+      API_BASE + "/api/auth/me",
+      {
+        method: "GET",
+        headers: {
+          "Authorization": "Bearer " + token
+        }
+      }
+    );
+
+    if (response.status === 401) {
+      logout();
+      return;
+    }
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error("Unable to verify account.");
+    }
+
+    const user = data.user || data;
+
+    nameElement.textContent =
+      user.displayName ||
+      user.display_name ||
+      user.username ||
+      "Pioneer";
+
+    sessionStorage.setItem(
+      "amtHubUser",
+      JSON.stringify(user)
+    );
+
+  } catch (error) {
+    console.error("Profile error:", error);
+
+    if (!savedUser) {
+      nameElement.textContent = "AMT Pioneer";
+    }
+  }
+}
+
+document.getElementById("postBtn")
+  .addEventListener("click", function() {
+    const postText = document
+      .getElementById("postText")
+      .value.trim();
+
+    const message = document.getElementById("message");
+
+    if (!postText) {
+      message.textContent =
+        "Please write something before publishing.";
+      return;
+    }
+
+    message.textContent =
+      "Posting is not connected yet. Database integration is our next step.";
+  });
+</script>
+
+</body>
+</html>
