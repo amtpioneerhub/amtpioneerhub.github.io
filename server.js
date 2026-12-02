@@ -1,6 +1,6 @@
 
 const express = require("express");
-const mongoose = require("mongoose");
+const { Pool } = require("pg");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const cors = require("cors");
@@ -34,58 +34,26 @@ app.use("/api/auth", rateLimit({
   legacyHeaders: false
 }));
 
-// MEMBER DATABASE MODEL
-const UserSchema = new mongoose.Schema({
-  username: {
-    type: String,
-    required: true,
-    unique: true,
-    trim: true,
-    lowercase: true,
-    minlength: 3,
-    maxlength: 24
+// NEON POSTGRESQL CONNECTION
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: false
   },
-  displayName: {
-    type: String,
-    required: true,
-    trim: true,
-    maxlength: 50
-  },
-  email: {
-    type: String,
-    required: true,
-    unique: true,
-    lowercase: true,
-    trim: true
-  },
-  password: {
-    type: String,
-    required: true,
-    select: false
-  },
-  bio: {
-    type: String,
-    default: "",
-    maxlength: 250
-  },
-  role: {
-    type: String,
-    enum: ["member", "admin"],
-    default: "member"
-  },
-  createdAt: {
-    type: Date,
-    default: Date.now
-  }
+  max: 5,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 10000
 });
 
-const User = mongoose.model("User", UserSchema);
+pool.on("error", error => {
+  console.error("PostgreSQL pool error:", error.message);
+});
 
 // JWT AUTHENTICATION
 function createToken(user) {
   return jwt.sign(
     {
-      id: user._id.toString(),
+      id: String(user.id),
       username: user.username
     },
     process.env.JWT_SECRET,
@@ -118,15 +86,25 @@ function authenticate(req, res, next) {
 }
 
 // HEALTH CHECK
-app.get("/api/health", (req, res) => {
-  res.json({
-    success: true,
-    service: "AMT Pioneer Hub API",
-    database: mongoose.connection.readyState === 1
-      ? "connected"
-      : "disconnected",
-    time: new Date().toISOString()
-  });
+app.get("/api/health", async (req, res) => {
+  try {
+    await pool.query("SELECT 1");
+
+    res.json({
+      success: true,
+      service: "AMT Pioneer Hub API",
+      database: "connected",
+      time: new Date().toISOString()
+    });
+  } catch (error) {
+    console.error("Health check error:", error.message);
+
+    res.status(503).json({
+      success: false,
+      service: "AMT Pioneer Hub API",
+      database: "disconnected"
+    });
+  }
 });
 
 // REGISTER
@@ -153,11 +131,12 @@ app.post("/api/auth/register", async (req, res) => {
       });
     }
 
-    const existing = await User.findOne({
-      $or: [{ email }, { username }]
-    });
+    const existing = await pool.query(
+      "SELECT id FROM users WHERE email = $1 OR username = $2 LIMIT 1",
+      [email, username]
+    );
 
-    if (existing) {
+    if (existing.rows.length > 0) {
       return res.status(409).json({
         success: false,
         message: "Email or username is already registered."
@@ -166,28 +145,40 @@ app.post("/api/auth/register", async (req, res) => {
 
     const hashedPassword = await bcrypt.hash(password, 12);
 
-    const user = await User.create({
-      username,
-      displayName,
-      email,
-      password: hashedPassword
-    });
+    const result = await pool.query(
+      `INSERT INTO users
+       (username, display_name, email, password_hash)
+       VALUES ($1, $2, $3, $4)
+       RETURNING id, username, display_name, email, role, created_at`,
+      [username, displayName, email, hashedPassword]
+    );
 
-    const token = createToken(user);
+    const user = result.rows[0];
+    const token = createToken({
+      id: user.id,
+      username: user.username
+    });
 
     res.status(201).json({
       success: true,
       message: "Welcome to AMT Pioneer Hub!",
       token,
       user: {
-        id: user._id,
+        id: user.id,
         username: user.username,
-        displayName: user.displayName,
+        displayName: user.display_name,
         email: user.email,
         role: user.role
       }
     });
   } catch (error) {
+    if (error.code === "23505") {
+      return res.status(409).json({
+        success: false,
+        message: "Email or username is already registered."
+      });
+    }
+
     console.error("Registration error:", error.message);
     res.status(500).json({
       success: false,
@@ -210,25 +201,36 @@ app.post("/api/auth/login", async (req, res) => {
       });
     }
 
-    const user = await User.findOne({ email }).select("+password");
+    const result = await pool.query(
+      `SELECT id, username, display_name, email, password_hash, role
+       FROM users
+       WHERE email = $1
+       LIMIT 1`,
+      [email]
+    );
 
-    if (!user || !(await bcrypt.compare(password, user.password))) {
+    const user = result.rows[0];
+
+    if (!user || !(await bcrypt.compare(password, user.password_hash))) {
       return res.status(401).json({
         success: false,
         message: "Incorrect email or password."
       });
     }
 
-    const token = createToken(user);
+    const token = createToken({
+      id: user.id,
+      username: user.username
+    });
 
     res.json({
       success: true,
       message: "Login successful.",
       token,
       user: {
-        id: user._id,
+        id: user.id,
         username: user.username,
-        displayName: user.displayName,
+        displayName: user.display_name,
         email: user.email,
         role: user.role
       }
@@ -245,7 +247,15 @@ app.post("/api/auth/login", async (req, res) => {
 // CURRENT MEMBER
 app.get("/api/auth/me", authenticate, async (req, res) => {
   try {
-    const user = await User.findById(req.user.id);
+    const result = await pool.query(
+      `SELECT id, username, display_name, email, bio, role, created_at
+       FROM users
+       WHERE id = $1
+       LIMIT 1`,
+      [req.user.id]
+    );
+
+    const user = result.rows[0];
 
     if (!user) {
       return res.status(404).json({
@@ -257,16 +267,17 @@ app.get("/api/auth/me", authenticate, async (req, res) => {
     res.json({
       success: true,
       user: {
-        id: user._id,
+        id: user.id,
         username: user.username,
-        displayName: user.displayName,
+        displayName: user.display_name,
         email: user.email,
         bio: user.bio,
         role: user.role,
-        createdAt: user.createdAt
+        createdAt: user.created_at
       }
     });
   } catch (error) {
+    console.error("Profile error:", error.message);
     res.status(500).json({
       success: false,
       message: "Could not load member profile."
@@ -284,13 +295,26 @@ app.use((req, res) => {
 
 // START SERVER
 async function startServer() {
-  if (!process.env.MONGO_URI || !process.env.JWT_SECRET) {
-    throw new Error("MONGO_URI and JWT_SECRET are required.");
+  if (!process.env.DATABASE_URL || !process.env.JWT_SECRET) {
+    throw new Error("DATABASE_URL and JWT_SECRET are required.");
   }
 
-  await mongoose.connect(process.env.MONGO_URI);
+  // Create the members table automatically if it does not exist.
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS users (
+      id BIGSERIAL PRIMARY KEY,
+      username VARCHAR(24) NOT NULL UNIQUE,
+      display_name VARCHAR(50) NOT NULL,
+      email VARCHAR(255) NOT NULL UNIQUE,
+      password_hash VARCHAR(255) NOT NULL,
+      bio VARCHAR(250) NOT NULL DEFAULT '',
+      role VARCHAR(10) NOT NULL DEFAULT 'member'
+        CHECK (role IN ('member', 'admin')),
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `);
 
-  console.log("MongoDB connected successfully.");
+  console.log("Neon PostgreSQL connected successfully.");
 
   const PORT = process.env.PORT || 10000;
 
