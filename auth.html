@@ -3,250 +3,242 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1020">
-<title>Join AMT Pioneer Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
+<title>AMT Pioneer Hub - Login</title>
 <style>
-:root {
-  --bg:#0b1020;
-  --panel:#151d35;
-  --purple:#8055ef;
-  --cyan:#36d6dc;
-  --text:#f4f6ff;
-  --muted:#a7b1ca;
-  --border:#293655;
-}
 *{box-sizing:border-box}
 body{
-  margin:0;min-height:100vh;
-  background:radial-gradient(ellipse at top right,#49317b55,transparent 45%),var(--bg);
-  color:var(--text);font-family:Arial,sans-serif;
-  display:flex;align-items:center;justify-content:center;
-  padding:22px;
+ margin:0;min-height:100vh;padding:20px;
+ display:flex;align-items:center;justify-content:center;
+ font-family:Arial,sans-serif;color:#f4f7ff;
+ background:radial-gradient(circle at top,#1b3266,#080d1c 70%);
 }
-.container{width:100%;max-width:460px}
-.brand{text-align:center;margin-bottom:24px}
-.logo{
-  width:65px;height:65px;margin:auto auto 12px;
-  border-radius:19px;display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--purple),var(--cyan));
-  font-weight:900;font-size:22px;
+.card{
+ width:100%;max-width:440px;padding:28px;
+ background:#101a32;border:1px solid #30436c;
+ border-radius:20px;box-shadow:0 18px 55px #0008;
 }
-.brand h1{font-size:23px;margin:0}
-.brand p{color:var(--muted);font-size:12px;letter-spacing:2px}
-.panel{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:20px;padding:25px;
-  box-shadow:0 20px 60px #0005;
+.logo{text-align:center;font-size:42px;margin-bottom:8px}
+h1{text-align:center;font-size:25px;margin:0}
+.subtitle{text-align:center;color:#aebbd8;font-size:14px;line-height:1.6;margin:10px 0 24px}
+.tabs{display:flex;gap:9px;margin-bottom:22px}
+.tabs button{
+ flex:1;padding:12px;border-radius:10px;
+ border:1px solid #344875;background:#111d39;
+ color:#c5d3ef;font-weight:bold;cursor:pointer
 }
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
-.tab{
-  padding:12px;border:1px solid var(--border);
-  background:#10172c;color:var(--muted);
-  border-radius:10px;font-weight:bold;cursor:pointer;
-}
-.tab.active{background:linear-gradient(100deg,var(--purple),#4c9ce9);color:white;border:0}
-h2{font-size:23px;margin:0 0 7px}
-.subtitle{color:var(--muted);font-size:13px;margin:0 0 22px}
+.tabs button.active{background:#2478e8;color:white;border-color:#2478e8}
 .field{margin-bottom:15px}
-label{display:block;font-size:12px;color:#d5dcef;margin-bottom:8px}
+label{display:block;font-size:13px;color:#c5d3ef;margin-bottom:7px}
 input{
-  width:100%;padding:14px;
-  border-radius:10px;border:1px solid var(--border);
-  background:#0c1428;color:white;outline:none;
+ width:100%;padding:13px;border:1px solid #344875;
+ border-radius:10px;background:#09142b;color:white;
+ font-size:15px;outline:none
 }
-input:focus{border-color:var(--cyan)}
+input:focus{border-color:#36a8ff}
 .submit{
-  width:100%;padding:15px;margin-top:8px;
-  border:0;border-radius:11px;
-  background:linear-gradient(100deg,var(--purple),#4c9ce9);
-  color:white;font-weight:bold;font-size:15px;cursor:pointer;
+ width:100%;padding:14px;margin-top:8px;border:0;
+ border-radius:10px;background:linear-gradient(90deg,#2478e8,#16b8cf);
+ color:white;font-size:16px;font-weight:bold;cursor:pointer
 }
 .submit:disabled{opacity:.6;cursor:wait}
+.hidden{display:none!important}
 .message{
-  display:none;margin-top:16px;padding:12px;
-  border-radius:10px;font-size:13px;line-height:1.5;
+ display:none;margin-top:16px;padding:12px;
+ border-radius:9px;font-size:14px;line-height:1.5;
+ overflow-wrap:anywhere
 }
-.message.show{display:block}
-.message.error{background:#54272d;color:#ffd8dc}
-.message.success{background:#173c35;color:#b9f6df}
-.back{text-align:center;margin-top:20px;font-size:13px;color:var(--muted)}
-.back a{color:var(--cyan);text-decoration:none}
-.note{color:var(--muted);font-size:11px;line-height:1.6;text-align:center;margin-top:18px}
-.hidden{display:none}
+.message.success{display:block;background:#103c32;color:#9af2d1;border:1px solid #237b60}
+.message.error{display:block;background:#421c2a;color:#ffb8c5;border:1px solid #914052}
+.back{display:block;text-align:center;color:#73c7ff;text-decoration:none;margin-top:22px;font-size:14px}
+.note{text-align:center;color:#8496b9;font-size:12px;line-height:1.5;margin-top:20px}
 </style>
 </head>
 <body>
-<div class="container">
-  <header class="brand">
-    <div class="logo">AMT</div>
-    <h1>AMT Pioneer Hub</h1>
-    <p>CONNECT • SHARE • BUILD</p>
-  </header>
+<main class="card">
+ <div class="logo">🚀</div>
+ <h1>AMT Pioneer Hub</h1>
+ <p class="subtitle">Connect with the AMT Pioneer community. Create your account or sign in.</p>
 
-  <main class="panel">
-    <div class="tabs">
-      <button class="tab active" id="loginTab" type="button">Login</button>
-      <button class="tab" id="registerTab" type="button">Create Account</button>
-    </div>
+ <div class="tabs">
+  <button type="button" id="loginTab" class="active">Login</button>
+  <button type="button" id="registerTab">Join Now</button>
+ </div>
 
-    <form id="loginForm">
-      <h2>Welcome Back!</h2>
-      <p class="subtitle">Sign in to your Pioneer account.</p>
-      <div class="field">
-        <label for="loginEmail">Email Address</label>
-        <input id="loginEmail" type="email" autocomplete="email" required>
-      </div>
-      <div class="field">
-        <label for="loginPassword">Password</label>
-        <input id="loginPassword" type="password" autocomplete="current-password" required>
-      </div>
-      <button class="submit" type="submit">Login to Hub</button>
-    </form>
+ <form id="loginForm">
+  <div class="field">
+   <label for="loginEmail">Email Address</label>
+   <input id="loginEmail" type="email" autocomplete="email" required>
+  </div>
+  <div class="field">
+   <label for="loginPassword">Password</label>
+   <input id="loginPassword" type="password" autocomplete="current-password" required>
+  </div>
+  <button class="submit" id="loginButton" type="submit">Login to Your Account</button>
+ </form>
 
-    <form id="registerForm" class="hidden">
-      <h2>Join the Community</h2>
-      <p class="subtitle">Create your AMT Pioneer account.</p>
-      <div class="field">
-        <label for="displayName">Display Name</label>
-        <input id="displayName" maxlength="50" autocomplete="name" required>
-      </div>
-      <div class="field">
-        <label for="username">Username</label>
-        <input id="username" minlength="3" maxlength="24"
-          pattern="[A-Za-z0-9_]{3,24}" autocomplete="username"
-          placeholder="example_pioneer" required>
-      </div>
-      <div class="field">
-        <label for="registerEmail">Email Address</label>
-        <input id="registerEmail" type="email" autocomplete="email" required>
-      </div>
-      <div class="field">
-        <label for="registerPassword">Password (8–72 characters)</label>
-        <input id="registerPassword" type="password" minlength="8"
-          maxlength="72" autocomplete="new-password" required>
-      </div>
-      <div class="field">
-        <label for="confirmPassword">Confirm Password</label>
-        <input id="confirmPassword" type="password" minlength="8"
-          maxlength="72" autocomplete="new-password" required>
-      </div>
-      <button class="submit" type="submit">Create My Account</button>
-    </form>
+ <form id="registerForm" class="hidden">
+  <div class="field">
+   <label for="displayName">Display Name</label>
+   <input id="displayName" type="text" minlength="2" maxlength="50" autocomplete="name" required>
+  </div>
+  <div class="field">
+   <label for="username">Username</label>
+   <input id="username" type="text" minlength="3" maxlength="24"
+    pattern="[a-zA-Z0-9_]{3,24}" autocomplete="username"
+    placeholder="Example: pioneer123" required>
+  </div>
+  <div class="field">
+   <label for="registerEmail">Email Address</label>
+   <input id="registerEmail" type="email" autocomplete="email" required>
+  </div>
+  <div class="field">
+   <label for="registerPassword">Create Password</label>
+   <input id="registerPassword" type="password" minlength="8"
+    maxlength="72" autocomplete="new-password"
+    placeholder="At least 8 characters" required>
+  </div>
+  <div class="field">
+   <label for="confirmPassword">Confirm Password</label>
+   <input id="confirmPassword" type="password" minlength="8"
+    maxlength="72" autocomplete="new-password" required>
+  </div>
+  <button class="submit" id="registerButton" type="submit">Create My Account</button>
+ </form>
 
-    <div id="message" class="message" role="status"></div>
-  </main>
-
-  <div class="back"><a href="index.html">← Back to AMT Pioneer Hub</a></div>
-  <p class="note">
-    AMT Pioneer Hub is a community platform of the Alberto Marketplace ecosystem.
-    Protect your password. Never share your login credentials.
-  </p>
-</div>
+ <div id="message" class="message" role="status" aria-live="polite"></div>
+ <a class="back" href="index.html">← Back to Home</a>
+ <p class="note">AMT Pioneer Hub Community Platform<br>Keep your password private. Never share it with anyone.</p>
+</main>
 
 <script>
-// Set this to the real Render API URL after backend deployment.
-const API_BASE = "";
+"use strict";
+
+const API_BASE = "https://amt-pioneer-hub.onrender.com";
 
 const loginTab = document.getElementById("loginTab");
 const registerTab = document.getElementById("registerTab");
 const loginForm = document.getElementById("loginForm");
 const registerForm = document.getElementById("registerForm");
-const message = document.getElementById("message");
+const messageBox = document.getElementById("message");
+const loginButton = document.getElementById("loginButton");
+const registerButton = document.getElementById("registerButton");
 
-function showMessage(text, type) {
-  message.textContent = text;
-  message.className = "message show " + type;
+function showMessage(message, type) {
+ messageBox.textContent = message;
+ messageBox.className = "message " + type;
 }
 
-function switchTab(register) {
-  loginForm.classList.toggle("hidden", register);
-  registerForm.classList.toggle("hidden", !register);
-  loginTab.classList.toggle("active", !register);
-  registerTab.classList.toggle("active", register);
-  message.className = "message";
+function clearMessage() {
+ messageBox.textContent = "";
+ messageBox.className = "message";
 }
 
-loginTab.addEventListener("click", () => switchTab(false));
-registerTab.addEventListener("click", () => switchTab(true));
+function showLogin() {
+ loginForm.classList.remove("hidden");
+ registerForm.classList.add("hidden");
+ loginTab.classList.add("active");
+ registerTab.classList.remove("active");
+ clearMessage();
+}
 
-async function sendRequest(path, data) {
-  if (!API_BASE) {
-    throw new Error("Backend is not connected yet. Please check back after AMT Pioneer Hub backend deployment.");
-  }
+function showRegister() {
+ registerForm.classList.remove("hidden");
+ loginForm.classList.add("hidden");
+ registerTab.classList.add("active");
+ loginTab.classList.remove("active");
+ clearMessage();
+}
 
-  const response = await fetch(API_BASE + path, {
-    method: "POST",
-    headers: {"Content-Type":"application/json"},
-    body: JSON.stringify(data)
+loginTab.addEventListener("click", showLogin);
+registerTab.addEventListener("click", showRegister);
+
+async function apiRequest(path, data) {
+ const response = await fetch(API_BASE + path, {
+  method: "POST",
+  headers: {"Content-Type": "application/json"},
+  body: JSON.stringify(data)
+ });
+
+ let result;
+ try {
+  result = await response.json();
+ } catch {
+  throw new Error("The server returned an invalid response.");
+ }
+
+ if (!response.ok || !result.success) {
+  throw new Error(result.message || "Request failed. Please try again.");
+ }
+
+ return result;
+}
+
+registerForm.addEventListener("submit", async function(event) {
+ event.preventDefault();
+ clearMessage();
+
+ const displayName = document.getElementById("displayName").value.trim();
+ const username = document.getElementById("username").value.trim().toLowerCase();
+ const email = document.getElementById("registerEmail").value.trim().toLowerCase();
+ const password = document.getElementById("registerPassword").value;
+ const confirmPassword = document.getElementById("confirmPassword").value;
+
+ if (password !== confirmPassword) {
+  showMessage("Passwords do not match.", "error");
+  return;
+ }
+
+ if (password.length < 8 || password.length > 72) {
+  showMessage("Password must be 8 to 72 characters.", "error");
+  return;
+ }
+
+ registerButton.disabled = true;
+ registerButton.textContent = "Creating account...";
+
+ try {
+  const result = await apiRequest("/api/auth/register", {
+   username, displayName, email, password
   });
 
-  const result = await response.json();
-
-  if (!response.ok || !result.success) {
-    throw new Error(result.message || "Request failed.");
-  }
-  return result;
-}
-
-loginForm.addEventListener("submit", async event => {
-  event.preventDefault();
-  const button = loginForm.querySelector("button");
-  button.disabled = true;
-  button.textContent = "Please wait...";
-
-  try {
-    const result = await sendRequest("/api/auth/login", {
-      email: document.getElementById("loginEmail").value,
-      password: document.getElementById("loginPassword").value
-    });
-
-    // Session storage is temporary and limited to this browser tab.
-    sessionStorage.setItem("amt_token", result.token);
-    sessionStorage.setItem("amt_user", JSON.stringify(result.user));
-
-    showMessage("Login successful! Welcome, " + result.user.displayName, "success");
-  } catch (error) {
-    showMessage(error.message, "error");
-  } finally {
-    button.disabled = false;
-    button.textContent = "Login to Hub";
-  }
+  showMessage(result.message + " You can now log in.", "success");
+  registerForm.reset();
+  setTimeout(showLogin, 1800);
+ } catch (error) {
+  showMessage(error.message, "error");
+ } finally {
+  registerButton.disabled = false;
+  registerButton.textContent = "Create My Account";
+ }
 });
 
-registerForm.addEventListener("submit", async event => {
-  event.preventDefault();
+loginForm.addEventListener("submit", async function(event) {
+ event.preventDefault();
+ clearMessage();
 
-  const password = document.getElementById("registerPassword").value;
-  const confirm = document.getElementById("confirmPassword").value;
+ const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+ const password = document.getElementById("loginPassword").value;
 
-  if (password !== confirm) {
-    showMessage("Passwords do not match.", "error");
-    return;
-  }
+ loginButton.disabled = true;
+ loginButton.textContent = "Signing in...";
 
-  const button = registerForm.querySelector("button");
-  button.disabled = true;
-  button.textContent = "Creating account...";
+ try {
+  const result = await apiRequest("/api/auth/login", {email, password});
 
-  try {
-    const result = await sendRequest("/api/auth/register", {
-      displayName: document.getElementById("displayName").value,
-      username: document.getElementById("username").value,
-      email: document.getElementById("registerEmail").value,
-      password
-    });
+  sessionStorage.setItem("amtHubToken", result.token);
+  sessionStorage.setItem("amtHubUser", JSON.stringify(result.user));
 
-    sessionStorage.setItem("amt_token", result.token);
-    sessionStorage.setItem("amt_user", JSON.stringify(result.user));
+  showMessage("Login successful! Welcome to AMT Pioneer Hub.", "success");
 
-    showMessage("Account created successfully! Welcome to AMT Pioneer Hub.", "success");
-  } catch (error) {
-    showMessage(error.message, "error");
-  } finally {
-    button.disabled = false;
-    button.textContent = "Create My Account";
-  }
+  // Member dashboard will be connected in the next development step.
+ } catch (error) {
+  showMessage(error.message, "error");
+ } finally {
+  loginButton.disabled = false;
+  loginButton.textContent = "Login to Your Account";
+ }
 });
 </script>
 </body>
