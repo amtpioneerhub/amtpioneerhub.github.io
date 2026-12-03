@@ -1,8 +1,7 @@
-
 {
   "name": "amt-pioneer-hub-api",
-  "version": "1.0.0",
-  "description": "AMT Pioneer Hub Community API",
+  "version": "2.0.0",
+  "description": "AMT Pioneer Hub Community API with messaging and LiveKit streaming",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
@@ -18,6 +17,8 @@
     "express-rate-limit": "^7.5.0",
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.2",
-    "pg": "^8.13.1"
+    "pg": "^8.13.1",
+    "socket.io": "^4.8.1",
+    "livekit-server-sdk": "^2.20.1"
   }
 }
