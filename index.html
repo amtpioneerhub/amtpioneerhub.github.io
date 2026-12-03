@@ -231,7 +231,7 @@ $("authForm").addEventListener("submit",async e=>{
 $("switchAuth").addEventListener("click",()=>setAuthMode(authMode==="login"?"register":"login"));
 $("topLoginBtn").addEventListener("click",()=>{setAuthMode("login");window.scrollTo(0,0);});
 $("logoutBtn").addEventListener("click",()=>{token="";currentUser=null;localStorage.removeItem(TOKEN_KEY);showAuth();setAuthMode("login");});
-$("topProfileBtn").addEventListener("click",()=>openProfile(currentUser.username));
+$("topProfileBtn").addEventListener("click",()=>{if(currentUser)$("editProfileBtn").click();});
 $("postImage").addEventListener("change",async e=>{
   $("postMessage").textContent="";
   try{selectedPostImage=await fileToDataURL(e.target.files[0]);$("imagePreview").src=selectedPostImage||"";$("imagePreview").style.display=selectedPostImage?"block":"none";}
