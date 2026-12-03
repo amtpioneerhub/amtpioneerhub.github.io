@@ -4,244 +4,332 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10152b">
-<meta name="description" content="AMT Pioneer Hub - Connect, Share and Build with the AMT Community.">
-<title>AMT Pioneer Hub | AMT Community</title>
-
+<meta name="theme-color" content="#0b0a13">
+<meta name="description" content="AMT Pioneer Hub — Connect, share and build together.">
+<title>AMT Pioneer Hub | Social Network</title>
 <style>
-:root {
-  --bg:#0b1020;
-  --panel:#151d35;
-  --panel2:#1b2743;
-  --purple:#8055ef;
-  --cyan:#36d6dc;
-  --text:#f4f6ff;
-  --muted:#a7b1ca;
-  --border:#293655;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
-button,a{font:inherit}
-a{color:inherit;text-decoration:none}
-.topbar{
-  position:sticky;top:0;z-index:10;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:14px 5%;
-  background:#10172c;
-  border-bottom:1px solid var(--border);
-}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800}
-.logo{
-  width:42px;height:42px;border-radius:13px;
-  display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--purple),var(--cyan));
-  color:white;font-size:17px;font-weight:900;
-}
-.brand small{display:block;color:var(--cyan);font-size:10px;letter-spacing:2px;margin-top:3px}
-.menu{display:flex;gap:20px;color:var(--muted);font-size:14px}
-.menu a:hover{color:white}
-.hero{
-  padding:65px 7% 55px;
-  background:
-    radial-gradient(ellipse at 80% 20%,#5537a655,transparent 45%),
-    radial-gradient(ellipse at 15% 90%,#167d9660,transparent 40%),
-    #10172c;
-  text-align:center;
-}
-.eyebrow{
-  color:var(--cyan);font-size:12px;
-  letter-spacing:3px;font-weight:bold;
-}
-.hero h1{
-  font-size:clamp(35px,7vw,65px);
-  line-height:1.08;margin:20px auto;
-  max-width:850px;
-}
-.hero h1 span{
-  background:linear-gradient(90deg,#a78bfa,#45e3df);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.hero p{
-  color:var(--muted);line-height:1.8;
-  max-width:650px;margin:0 auto 28px;
-}
-.primary{
-  display:inline-block;padding:14px 24px;
-  border-radius:12px;background:linear-gradient(100deg,var(--purple),#4c9ce9);
-  color:white;font-weight:bold;
-}
-.secondary{
-  display:inline-block;padding:13px 22px;
-  border:1px solid #657395;border-radius:12px;
-  margin-left:8px;color:white;
-}
-.section{padding:45px 6%;max-width:1200px;margin:auto}
-.section-title{text-align:center;margin-bottom:28px}
-.section-title h2{font-size:27px;margin-bottom:8px}
-.section-title p{color:var(--muted);font-size:14px}
-.grid{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:17px;
-}
-.card{
-  padding:23px;background:var(--panel);
-  border:1px solid var(--border);border-radius:17px;
-}
-.card .symbol{font-size:28px}
-.card h3{margin:14px 0 8px}
-.card p{color:var(--muted);font-size:14px;line-height:1.7}
-.status{
-  display:inline-block;padding:7px 11px;
-  background:#1b3b3d;color:#75e5d9;
-  border-radius:20px;font-size:11px;font-weight:bold;
-}
-.community{
-  background:linear-gradient(130deg,#211b48,#142b43);
-  border:1px solid #493b77;border-radius:20px;
-  padding:30px;text-align:center;
-}
-.community h2{font-size:27px}
-.community p{color:var(--muted);line-height:1.7}
-.footer{
-  border-top:1px solid var(--border);
-  text-align:center;padding:28px 15px;
-  color:var(--muted);font-size:12px;line-height:1.8;
-}
-.footer strong{color:white}
-@media(max-width:700px){
-  .menu{gap:12px;font-size:12px}
-  .grid{grid-template-columns:1fr}
-  .hero{padding:50px 6%}
-  .secondary{margin:12px 0 0}
-}
+:root{--bg:#0b0a13;--panel:#151321;--panel2:#1d192b;--gold:#d7b568;--purple:#8157d9;--text:#f6f2ff;--muted:#aaa4b9;--line:#302a40;--red:#f0788c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,Helvetica,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+.top{height:68px;position:sticky;top:0;z-index:20;background:#100e19ed;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1180px)/2));gap:14px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.5px}.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#9368ed,#d7b568);display:grid;place-items:center;color:#140f20;font-weight:1000}.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:2px;margin-top:4px}
+.top-actions{display:flex;align-items:center;gap:10px}.top-user{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.wrap{max-width:1180px;margin:auto;padding:24px 18px}.hero{padding:24px;border:1px solid #443650;border-radius:20px;background:radial-gradient(circle at 85% 15%,#6845a44a,transparent 36%),linear-gradient(120deg,#211a31,#12101c);margin-bottom:22px}.eyebrow{color:var(--gold);font-size:10px;font-weight:bold;letter-spacing:2.5px}.hero h1{font-size:clamp(26px,5vw,42px);margin:12px 0 8px}.hero h1 span{color:var(--gold)}.hero p{color:var(--muted);line-height:1.6;margin:0}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr) 230px;gap:18px;align-items:start}.panel,.post,.composer,.sidebox{background:var(--panel);border:1px solid var(--line);border-radius:16px}.sidebox{padding:16px;margin-bottom:14px}.side-title{font-size:11px;color:var(--gold);font-weight:bold;letter-spacing:1.5px;margin-bottom:12px}.navitem{display:flex;gap:11px;align-items:center;padding:11px 10px;border-radius:10px;color:var(--muted);font-size:14px}.navitem.active,.navitem:hover{background:#28213a;color:white}.profile-mini{display:flex;gap:10px;align-items:center}.profile-mini strong{display:block;font-size:13px}.profile-mini small{color:var(--muted);font-size:11px}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#7650bd,#d4ad62);display:grid;place-items:center;overflow:hidden;flex-shrink:0;font-weight:bold;color:white}.avatar img{width:100%;height:100%;object-fit:cover}.avatar.sm{width:34px;height:34px;font-size:12px}
+.composer{padding:16px;margin-bottom:16px}.composer-head{display:flex;gap:10px;align-items:center}.composer textarea{width:100%;margin-top:13px;min-height:88px;resize:vertical;background:#100e18;border:1px solid var(--line);border-radius:12px;padding:13px;color:white;outline:none}.composer textarea:focus,input:focus{border-color:var(--purple)}.composer-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}.btn{border:0;border-radius:10px;padding:10px 15px;background:linear-gradient(110deg,var(--purple),#a67bdf);color:white;font-weight:bold}.btn.gold{background:linear-gradient(110deg,#9c7838,var(--gold));color:#21190b}.btn.ghost{background:#282337;color:#ddd5ef;border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed}.file-label{color:var(--gold);font-size:13px;cursor:pointer}.file-label input{display:none}.preview{max-width:100%;max-height:260px;border-radius:12px;margin-top:10px;display:none}
+.post{padding:16px;margin-bottom:14px}.post-head{display:flex;align-items:center;gap:10px}.post-author{flex:1;min-width:0}.post-author strong{font-size:14px}.post-author small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.post-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:14px 0}.post-image{width:100%;max-height:520px;object-fit:contain;border-radius:12px;background:#0b0a13}.post-actions{display:flex;gap:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;margin-top:13px}.action{border:0;background:transparent;color:var(--muted);padding:7px 10px;border-radius:8px}.action:hover{background:#282337;color:white}.action.liked{color:#f08aab}.comments{padding-top:12px}.comment{display:flex;gap:8px;margin:10px 0}.comment-text{background:#211d2c;border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.5}.comment-text strong{display:block;font-size:12px;margin-bottom:4px}.comment-form{display:flex;gap:8px;margin-top:10px}.comment-form input,.auth-form input,.edit-form input,.edit-form textarea{min-width:0;width:100%;background:#100e18;border:1px solid var(--line);border-radius:10px;padding:11px;color:white;outline:none}.comment-form .btn{padding:9px 12px}.empty{text-align:center;padding:38px 16px;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.muted{color:var(--muted)}.notice{padding:10px 12px;border-radius:10px;background:#241f31;color:#cfc4e5;font-size:12px;line-height:1.5;margin-bottom:12px}.hidden{display:none!important}
+.auth-screen{min-height:calc(100vh - 68px);display:grid;place-items:center;padding:24px}.auth-card{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 20px 70px #0007}.auth-card h1{margin:8px 0}.auth-card p{color:var(--muted);line-height:1.5;font-size:13px}.auth-form{display:grid;gap:11px;margin-top:18px}.auth-form label,.edit-form label{font-size:12px;color:var(--muted)}.auth-form input{margin-top:6px}.auth-switch{text-align:center;margin-top:17px;font-size:13px;color:var(--muted)}.link{color:var(--gold);cursor:pointer}.message{font-size:12px;color:#f3a2a8;min-height:16px}.right-note{font-size:12px;color:var(--muted);line-height:1.6}.footer{text-align:center;color:#716b7d;font-size:11px;padding:28px}
+.modal-back{position:fixed;inset:0;background:#0009;z-index:40;display:grid;place-items:center;padding:18px}.modal{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.edit-form{display:grid;gap:12px}.edit-form textarea{min-height:90px;resize:vertical}
+@media(max-width:900px){.layout{grid-template-columns:190px minmax(0,1fr)}.rightcol{display:none}}
+@media(max-width:650px){.top{height:60px;padding:0 13px}.brand{font-size:12px}.logo{width:35px;height:35px}.top-user span{display:none}.wrap{padding:14px 10px}.hero{padding:20px}.layout{display:block}.leftcol{display:none}.post,.composer{padding:13px}.auth-screen{min-height:calc(100vh - 60px)}}
 </style>
 </head>
-
 <body>
-
-<header class="topbar">
-  <a class="brand" href="#">
-    <div class="logo">AMT</div>
-    <div>
-      AMT PIONEER HUB
-      <small>COMMUNITY NETWORK</small>
-    </div>
-  </a>
-  <nav class="menu">
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#features">Features</a>
-  </nav>
+<header class="top">
+  <a class="brand" href="#"><div class="logo">AMT</div><div>AMT PIONEER HUB<small>CONNECT • SHARE • BUILD</small></div></a>
+  <div class="top-actions">
+    <div id="topUser" class="top-user hidden"><div id="topAvatar" class="avatar sm">A</div><span id="topName"></span></div>
+    <button id="logoutBtn" class="btn ghost hidden">Log out</button>
+    <button id="topLoginBtn" class="btn">Log in</button>
+  </div>
 </header>
 
-<main>
-<section class="hero" id="home">
-  <div class="eyebrow">WELCOME TO THE AMT COMMUNITY</div>
-  <h1>Connect. Share.<br><span>Build Together.</span></h1>
-  <p>
-    A community space for AMT Pioneers to connect,
-    share updates, discover projects and grow together
-    in the Alberto Marketplace ecosystem.
-  </p>
-  <a class="primary" href="#features">Explore Our Hub</a>
-  <a class="secondary" href="#about">Learn More</a>
-</section>
-
-<section class="section" id="about">
-  <div class="section-title">
-    <span class="eyebrow">OUR COMMUNITY</span>
-    <h2>More Than Just a Community</h2>
-    <p>A place to share ideas, knowledge and ecosystem updates.</p>
-  </div>
-
-  <div class="community">
-    <div style="font-size:38px">🌐</div>
-    <h2>AMT Pioneer Hub</h2>
-    <p>
-      Built to bring AMT community members together
-      through communication, collaboration and innovation.
-      Our goal is to create a welcoming digital home
-      for every Pioneer.
-    </p>
-    <span class="status">COMMUNITY WEBSITE</span>
+<section id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="eyebrow">ALBERTO MARKETPLACE TOKEN COMMUNITY</div>
+    <h1 id="authTitle">Welcome, Pioneer</h1>
+    <p id="authDescription">Sign in to connect with the AMT community, share updates and join the conversation.</p>
+    <form id="authForm" class="auth-form">
+      <div id="nameField" class="hidden"><label>Display name<input id="displayName" maxlength="50" autocomplete="name"></label></div>
+      <div id="usernameField" class="hidden"><label>Username<input id="username" maxlength="24" autocomplete="username" placeholder="e.g. pioneer_01"></label></div>
+      <label>Email address<input id="email" type="email" maxlength="255" required autocomplete="email"></label>
+      <label>Password<input id="password" type="password" minlength="8" maxlength="72" required autocomplete="current-password"></label>
+      <div id="authMessage" class="message"></div>
+      <button id="authSubmit" class="btn" type="submit">Log in</button>
+    </form>
+    <div class="auth-switch"><span id="switchText">New to the Hub?</span> <span id="switchAuth" class="link">Create an account</span></div>
+    <p class="right-note">Community platform. Not an official Pi Network product. No payments or blockchain transactions are required.</p>
   </div>
 </section>
 
-<section class="section" id="features">
-  <div class="section-title">
-    <span class="eyebrow">WHAT'S INSIDE</span>
-    <h2>Explore the Hub</h2>
-    <p>Our planned community services and features.</p>
+<main id="appScreen" class="wrap hidden">
+  <section class="hero"><div class="eyebrow">WELCOME TO THE COMMUNITY</div><h1>Connect. Share. <span>Build Together.</span></h1><p>A social home for AMT Pioneers to share ideas, celebrate progress and grow together.</p></section>
+  <div class="layout">
+    <aside class="leftcol">
+      <div class="sidebox">
+        <div class="profile-mini"><div id="sideAvatar" class="avatar">A</div><div><strong id="sideName">Pioneer</strong><small id="sideHandle">@pioneer</small></div></div>
+        <div style="height:12px"></div>
+        <button id="editProfileBtn" class="btn ghost" style="width:100%">Edit profile</button>
+      </div>
+      <div class="sidebox">
+        <div class="side-title">YOUR HUB</div>
+        <a class="navitem active" href="#" id="feedNav">🏠 &nbsp; Home Feed</a>
+        <div class="navitem">👥 &nbsp; Friends <small>Coming soon</small></div>
+        <div class="navitem">🌐 &nbsp; Groups <small>Coming soon</small></div>
+        <div class="navitem">💬 &nbsp; Messages <small>Coming soon</small></div>
+        <div class="navitem">🔔 &nbsp; Notifications <small>Coming soon</small></div>
+      </div>
+    </aside>
+
+    <section class="feedcol">
+      <div class="composer">
+        <div class="composer-head"><div id="composerAvatar" class="avatar">A</div><strong id="composerPrompt">Share something with the community</strong></div>
+        <textarea id="postBody" maxlength="2000" placeholder="What's happening in the AMT community?"></textarea>
+        <img id="imagePreview" class="preview" alt="Selected image preview">
+        <div class="composer-bottom">
+          <label class="file-label">＋ Add photo<input id="postImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+          <button id="publishBtn" class="btn gold">Publish post</button>
+        </div>
+        <div id="postMessage" class="message"></div>
+      </div>
+      <div id="feedMessage" class="notice hidden"></div>
+      <div id="feed"></div>
+      <div id="loadMoreWrap" class="hidden" style="text-align:center;margin:12px"><button id="loadMoreBtn" class="btn ghost">Load older posts</button></div>
+    </section>
+
+    <aside class="rightcol">
+      <div class="sidebox"><div class="side-title">ABOUT AMT HUB</div><p class="right-note">A community platform for sharing knowledge, updates and ideas. Be respectful, protect your privacy and help keep the Hub welcoming.</p></div>
+      <div class="sidebox"><div class="side-title">COMMUNITY GUIDELINES</div><p class="right-note">No spam, harassment, scams or impersonation. Report concerns to the community administrators.</p></div>
+    </aside>
   </div>
-
-  <div class="grid">
-    <article class="card">
-      <div class="symbol">👥</div>
-      <h3>Member Profiles</h3>
-      <p>Personal community profiles for AMT Pioneers.</p>
-    </article>
-
-    <article class="card">
-      <div class="symbol">📰</div>
-      <h3>Community Feed</h3>
-      <p>Share announcements, discussions and community updates.</p>
-    </article>
-
-    <article class="card">
-      <div class="symbol">💬</div>
-      <h3>Community Chat</h3>
-      <p>A planned space for members to communicate and collaborate.</p>
-    </article>
-
-    <article class="card">
-      <div class="symbol">❤️</div>
-      <h3>Likes & Comments</h3>
-      <p>Interact with posts and participate in discussions.</p>
-    </article>
-
-    <article class="card">
-      <div class="symbol">🔔</div>
-      <h3>Notifications</h3>
-      <p>Stay informed about community activity and announcements.</p>
-    </article>
-
-    <article class="card">
-      <div class="symbol">🛡️</div>
-      <h3>Community Safety</h3>
-      <p>Moderation tools and community guidelines for members.</p>
-    </article>
-  </div>
-</section>
-
-<section class="section">
-  <div class="community">
-    <div class="eyebrow">ONE COMMUNITY • ONE VISION</div>
-    <h2>Welcome, AMT Pioneers!</h2>
-    <p>
-      Together, we build a stronger and more connected
-      AMT ecosystem.
-    </p>
-  </div>
-</section>
+  <div class="footer">AMT PIONEER HUB · Connect • Share • Build<br>© <span id="year"></span> Alberto Marketplace Token Community</div>
 </main>
 
-<footer class="footer">
-  <strong>AMT PIONEER HUB</strong><br>
-  Connect • Share • Build<br>
-  © <span id="year"></span> Alberto Marketplace Token Community
-  <br><br>
-  Community platform. Not an official Pi Network product.
-</footer>
+<div id="profileModal" class="modal-back hidden">
+  <div class="modal">
+    <div class="modal-head"><strong>Edit your profile</strong><button id="closeModal" class="btn ghost">✕</button></div>
+    <form id="profileForm" class="edit-form">
+      <label>Display name<input id="editDisplayName" maxlength="50" required></label>
+      <label>Bio<textarea id="editBio" maxlength="250" placeholder="Tell the community about yourself"></textarea></label>
+      <label class="file-label">＋ Choose profile photo<input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+      <img id="avatarPreview" class="preview" alt="Profile preview">
+      <div id="profileMessage" class="message"></div>
+      <button class="btn gold" type="submit">Save profile</button>
+    </form>
+  </div>
+</div>
 
 <script>
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-</script>
+// AMT PIONEER HUB — Render API
+const API_BASE = "https://amt-pioneer-hub.onrender.com";
+const TOKEN_KEY = "amt_pioneer_hub_token";
+let token = localStorage.getItem(TOKEN_KEY) || "";
+let currentUser = null;
+let authMode = "login";
+let selectedPostImage = null;
+let selectedAvatar = null;
+let oldestPostId = null;
 
+const $ = id => document.getElementById(id);
+const api = async (path, options = {}) => {
+  const headers = { ...(options.headers || {}) };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  if (options.body) headers["Content-Type"] = "application/json";
+  const response = await fetch(`${API_BASE}${path}`, { ...options, headers });
+  let data;
+  try { data = await response.json(); } catch { data = {}; }
+  if (!response.ok) throw new Error(data.message || `Request failed (${response.status})`);
+  return data;
+};
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+}
+function initials(name) { return (name || "P").trim().split(/\s+/).slice(0,2).map(x => x[0]).join("").toUpperCase(); }
+function avatarHTML(user, small=false) {
+  const cls = small ? "avatar sm" : "avatar";
+  return `<div class="${cls}">${user && user.avatar ? `<img src="${user.avatar}" alt="">` : escapeHTML(initials(user && user.displayName))}</div>`;
+}
+function timeLabel(value) {
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? "" : d.toLocaleString();
+}
+function setAuthMode(mode) {
+  authMode = mode;
+  const registering = mode === "register";
+  $("authTitle").textContent = registering ? "Join the Hub" : "Welcome, Pioneer";
+  $("authDescription").textContent = registering ? "Create your AMT Pioneer Hub account." : "Sign in to connect with the AMT community.";
+  $("nameField").classList.toggle("hidden", !registering);
+  $("usernameField").classList.toggle("hidden", !registering);
+  $("authSubmit").textContent = registering ? "Create account" : "Log in";
+  $("switchText").textContent = registering ? "Already a member?" : "New to the Hub?";
+  $("switchAuth").textContent = registering ? "Log in" : "Create an account";
+  $("password").autocomplete = registering ? "new-password" : "current-password";
+  $("authMessage").textContent = "";
+}
+function showAuth() {
+  $("authScreen").classList.remove("hidden");
+  $("appScreen").classList.add("hidden");
+  $("topLoginBtn").classList.remove("hidden");
+  $("topUser").classList.add("hidden");
+  $("logoutBtn").classList.add("hidden");
+}
+function showApp() {
+  $("authScreen").classList.add("hidden");
+  $("appScreen").classList.remove("hidden");
+  $("topLoginBtn").classList.add("hidden");
+  $("topUser").classList.remove("hidden");
+  $("logoutBtn").classList.remove("hidden");
+  $("topName").textContent = currentUser.displayName;
+  $("topAvatar").innerHTML = currentUser.avatar ? `<img src="${currentUser.avatar}" alt="">` : escapeHTML(initials(currentUser.displayName));
+  $("sideAvatar").innerHTML = currentUser.avatar ? `<img src="${currentUser.avatar}" alt="">` : escapeHTML(initials(currentUser.displayName));
+  $("composerAvatar").innerHTML = currentUser.avatar ? `<img src="${currentUser.avatar}" alt="">` : escapeHTML(initials(currentUser.displayName));
+  $("sideName").textContent = currentUser.displayName;
+  $("sideHandle").textContent = `@${currentUser.username}`;
+}
+async function loadMe() {
+  const data = await api("/api/auth/me");
+  currentUser = data.user;
+  showApp();
+  await loadFeed(false);
+}
+async function fileToDataURL(file) {
+  if (!file) return null;
+  const allowed = ["image/png","image/jpeg","image/webp","image/gif"];
+  if (!allowed.includes(file.type)) throw new Error("Choose a PNG, JPG, WEBP or GIF image.");
+  if (file.size > 1.4 * 1024 * 1024) throw new Error("Image must be smaller than 1.4 MB.");
+  return await new Promise((resolve,reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("Could not read image."));
+    reader.readAsDataURL(file);
+  });
+}
+function renderPost(post) {
+  const author = post.author || {};
+  return `<article class="post" id="post-${post.id}">
+    <div class="post-head">${avatarHTML(author,true)}<div class="post-author"><strong>${escapeHTML(author.displayName || author.username || "Pioneer")}</strong><small>@${escapeHTML(author.username || "member")} · ${escapeHTML(timeLabel(post.createdAt))}</small></div>
+    ${String(author.id) === String(currentUser.id) || currentUser.role === "admin" ? `<button class="action" data-delete="${post.id}" aria-label="Delete post">⋯</button>` : ""}
+    </div>
+    ${post.body ? `<div class="post-body">${escapeHTML(post.body)}</div>` : ""}
+    ${post.image ? `<img class="post-image" src="${post.image}" alt="Community post image" loading="lazy">` : ""}
+    <div class="post-actions"><button class="action ${post.reacted ? "liked" : ""}" data-react="${post.id}">${post.reacted ? "♥ Liked" : "♡ Like"} · ${post.reactionCount}</button><button class="action" data-comments="${post.id}">💬 Comments · ${post.commentCount}</button></div>
+    <div class="comments hidden" id="comments-${post.id}"><div class="comment-list" id="comment-list-${post.id}"></div><form class="comment-form" data-comment-form="${post.id}"><input maxlength="500" placeholder="Write a comment..." required><button class="btn" type="submit">Send</button></form></div>
+  </article>`;
+}
+async function loadFeed(append=false) {
+  $("feedMessage").classList.add("hidden");
+  try {
+    const query = append && oldestPostId ? `?limit=20&before=${encodeURIComponent(oldestPostId)}` : "?limit=20";
+    const data = await api(`/api/posts${query}`);
+    if (!append) $("feed").innerHTML = "";
+    if (!data.posts.length && !append) $("feed").innerHTML = `<div class="empty"><div style="font-size:32px">🌌</div><strong>Your community feed starts here.</strong><p>Be the first to share something with AMT Pioneers.</p></div>`;
+    data.posts.forEach(post => $("feed").insertAdjacentHTML("beforeend", renderPost(post)));
+    if (data.posts.length) oldestPostId = data.posts[data.posts.length - 1].id;
+    $("loadMoreWrap").classList.toggle("hidden", data.posts.length < 20);
+  } catch (err) {
+    $("feedMessage").textContent = err.message;
+    $("feedMessage").classList.remove("hidden");
+  }
+}
+async function loadComments(postId) {
+  const data = await api(`/api/posts/${postId}/comments`);
+  const list = $(`comment-list-${postId}`);
+  list.innerHTML = data.comments.length ? data.comments.map(c => `<div class="comment">${avatarHTML(c.author,true)}<div class="comment-text"><strong>${escapeHTML(c.author.displayName)} · @${escapeHTML(c.author.username)}</strong>${escapeHTML(c.body)}</div></div>`).join("") : `<div class="muted" style="font-size:12px">No comments yet. Start the conversation.</div>`;
+}
+$("authForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("authMessage").textContent = "";
+  const payload = { email: $("email").value.trim(), password: $("password").value };
+  if (authMode === "register") {
+    payload.username = $("username").value.trim();
+    payload.displayName = $("displayName").value.trim();
+  }
+  $("authSubmit").disabled = true;
+  try {
+    const data = await api(`/api/auth/${authMode === "register" ? "register" : "login"}`, { method:"POST", body:JSON.stringify(payload) });
+    token = data.token; localStorage.setItem(TOKEN_KEY, token);
+    currentUser = data.user; showApp(); await loadFeed(false);
+  } catch (err) { $("authMessage").textContent = err.message; }
+  finally { $("authSubmit").disabled = false; }
+});
+$("switchAuth").addEventListener("click", () => setAuthMode(authMode === "login" ? "register" : "login"));
+$("topLoginBtn").addEventListener("click", () => { setAuthMode("login"); window.scrollTo(0,0); });
+$("logoutBtn").addEventListener("click", () => { token="";currentUser=null;localStorage.removeItem(TOKEN_KEY);showAuth();setAuthMode("login"); });
+$("postImage").addEventListener("change", async e => {
+  $("postMessage").textContent = "";
+  try { selectedPostImage = await fileToDataURL(e.target.files[0]); $("imagePreview").src = selectedPostImage || ""; $("imagePreview").style.display = selectedPostImage ? "block" : "none"; }
+  catch(err) { selectedPostImage=null;e.target.value="";$("postMessage").textContent=err.message; }
+});
+$("publishBtn").addEventListener("click", async () => {
+  $("postMessage").textContent = "";
+  const body = $("postBody").value.trim();
+  if (!body && !selectedPostImage) { $("postMessage").textContent = "Write something or attach a photo first."; return; }
+  $("publishBtn").disabled = true;
+  try {
+    await api("/api/posts", { method:"POST", body:JSON.stringify({ body, image:selectedPostImage }) });
+    $("postBody").value="";$("postImage").value="";selectedPostImage=null;$("imagePreview").style.display="none";
+    oldestPostId=null;await loadFeed(false);
+  } catch(err) { $("postMessage").textContent=err.message; }
+  finally { $("publishBtn").disabled=false; }
+});
+$("feed").addEventListener("click", async e => {
+  const react = e.target.closest("[data-react]");
+  const comments = e.target.closest("[data-comments]");
+  const del = e.target.closest("[data-delete]");
+  if (react) {
+    try {
+      const data = await api(`/api/posts/${react.dataset.react}/react`, {method:"POST",body:"{}"});
+      react.classList.toggle("liked",data.reacted);react.innerHTML=`${data.reacted ? "♥ Liked" : "♡ Like"} · ${data.reactionCount}`;
+    } catch(err) { alert(err.message); }
+  }
+  if (comments) {
+    const id=comments.dataset.comments, panel=$(`comments-${id}`);
+    panel.classList.toggle("hidden");
+    if (!panel.classList.contains("hidden")) { try { await loadComments(id); } catch(err) { alert(err.message); } }
+  }
+  if (del && confirm("Delete this post?")) {
+    try { await api(`/api/posts/${del.dataset.delete}`,{method:"DELETE"});$(`post-${del.dataset.delete}`).remove(); }
+    catch(err){alert(err.message);}
+  }
+});
+$("feed").addEventListener("submit", async e => {
+  const form=e.target.closest("[data-comment-form]");
+  if (!form) return;
+  e.preventDefault();
+  const input=form.querySelector("input"), body=input.value.trim();
+  if (!body) return;
+  const button=form.querySelector("button");button.disabled=true;
+  try {
+    await api(`/api/posts/${form.dataset.commentForm}/comments`,{method:"POST",body:JSON.stringify({body})});
+    input.value="";await loadComments(form.dataset.commentForm);
+    const post=form.closest(".post"), countBtn=post.querySelector("[data-comments]");
+    const m=countBtn.textContent.match(/\d+/);countBtn.textContent=`💬 Comments · ${Number(m ? m[0] : 0)+1}`;
+  } catch(err){alert(err.message);}
+  finally{button.disabled=false;}
+});
+$("loadMoreBtn").addEventListener("click",()=>loadFeed(true));
+$("feedNav").addEventListener("click",e=>{e.preventDefault();oldestPostId=null;loadFeed(false);});
+$("editProfileBtn").addEventListener("click",()=>{
+  $("editDisplayName").value=currentUser.displayName||"";
+  $("editBio").value=currentUser.bio||"";
+  selectedAvatar=null;$("avatarFile").value="";$("avatarPreview").style.display="none";
+  $("profileMessage").textContent="";$("profileModal").classList.remove("hidden");
+});
+$("closeModal").addEventListener("click",()=>$("profileModal").classList.add("hidden"));
+$("avatarFile").addEventListener("change",async e=>{
+  try{selectedAvatar=await fileToDataURL(e.target.files[0]);$("avatarPreview").src=selectedAvatar||"";$("avatarPreview").style.display=selectedAvatar?"block":"none";}
+  catch(err){selectedAvatar=null;e.target.value="";$("profileMessage").textContent=err.message;}
+});
+$("profileForm").addEventListener("submit",async e=>{
+  e.preventDefault();$("profileMessage").textContent="";
+  try{
+    const data=await api("/api/users/me",{method:"PATCH",body:JSON.stringify({displayName:$("editDisplayName").value.trim(),bio:$("editBio").value.trim(),avatar:selectedAvatar})});
+    currentUser=data.user;showApp();$("profileModal").classList.add("hidden");
+  }catch(err){$("profileMessage").textContent=err.message;}
+});
+$("year").textContent=new Date().getFullYear();
+
+(async()=>{
+  setAuthMode("login");
+  if (!API_BASE || API_BASE.includes("YOUR-RENDER-SERVICE")) {
+    $("authMessage").textContent="Setup required: edit API_BASE in index.html and enter your Render service URL.";
+    return;
+  }
+  if (token) {
+    try { await loadMe(); }
+    catch { token="";localStorage.removeItem(TOKEN_KEY);showAuth(); }
+  } else showAuth();
+})();
+</script>
 </body>
 </html>
