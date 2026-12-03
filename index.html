@@ -18,9 +18,9 @@
 .composer{padding:16px;margin-bottom:16px}.composer-head{display:flex;gap:10px;align-items:center}.composer textarea{width:100%;margin-top:13px;min-height:88px;resize:vertical;background:#100e18;border:1px solid var(--line);border-radius:12px;padding:13px;color:white;outline:none}.composer textarea:focus,input:focus{border-color:var(--purple)}.composer-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}.btn{border:0;border-radius:10px;padding:10px 15px;background:linear-gradient(110deg,var(--purple),#a67bdf);color:white;font-weight:bold}.btn.gold{background:linear-gradient(110deg,#9c7838,var(--gold));color:#21190b}.btn.ghost{background:#282337;color:#ddd5ef;border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed}.file-label{color:var(--gold);font-size:13px;cursor:pointer}.file-label input{display:none}.preview{max-width:100%;max-height:260px;border-radius:12px;margin-top:10px;display:none}
 .post{padding:16px;margin-bottom:14px}.post-head{display:flex;align-items:center;gap:10px}.post-author{flex:1;min-width:0}.post-author strong{font-size:14px}.post-author small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.post-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:14px 0}.post-image{width:100%;max-height:520px;object-fit:contain;border-radius:12px;background:#0b0a13}.post-actions{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;margin-top:13px}.action{border:0;background:transparent;color:var(--muted);padding:7px 10px;border-radius:8px}.action:hover{background:#282337;color:white}.action.liked{color:#f08aab}.action.shared{color:var(--gold)}.comments{padding-top:12px}.comment{display:flex;gap:8px;margin:10px 0}.comment-text{background:#211d2c;border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.5}.comment-text strong{display:block;font-size:12px;margin-bottom:4px}.comment-form{display:flex;gap:8px;margin-top:10px}.comment-form input,.auth-form input,.edit-form input,.edit-form textarea{min-width:0;width:100%;background:#100e18;border:1px solid var(--line);border-radius:10px;padding:11px;color:white;outline:none}.comment-form .btn{padding:9px 12px}.empty{text-align:center;padding:38px 16px;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.muted{color:var(--muted)}.notice{padding:10px 12px;border-radius:10px;background:#241f31;color:#cfc4e5;font-size:12px;line-height:1.5;margin-bottom:12px}.hidden{display:none!important}
 .auth-screen{min-height:calc(100vh - 68px);display:grid;place-items:center;padding:24px}.auth-card{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 20px 70px #0007}.auth-card h1{margin:8px 0}.auth-card p{color:var(--muted);line-height:1.5;font-size:13px}.auth-form{display:grid;gap:11px;margin-top:18px}.auth-form label,.edit-form label{font-size:12px;color:var(--muted)}.auth-form input{margin-top:6px}.auth-switch{text-align:center;margin-top:17px;font-size:13px;color:var(--muted)}.link{color:var(--gold);cursor:pointer}.message{font-size:12px;color:#f3a2a8;min-height:16px}.right-note{font-size:12px;color:var(--muted);line-height:1.6}.footer{text-align:center;color:#716b7d;font-size:11px;padding:28px}
-.profile-page{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:18px}.profile-cover{height:210px;background:radial-gradient(circle at 80% 20%,#a77be755,transparent 35%),linear-gradient(120deg,#33234e,#161323 55%,#71542b);background-position:center;background-size:cover;position:relative}.profile-identity{display:flex;align-items:end;gap:16px;padding:0 22px 18px;margin-top:-52px;position:relative;z-index:1}.profile-identity .avatar{width:112px;height:112px;border:5px solid var(--panel);font-size:28px}.profile-details{padding:0 22px 20px}.profile-details h2{margin:0 0 5px}.profile-details p{color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}.profile-tools{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}.profile-feed-title{color:var(--gold);font-size:12px;letter-spacing:1.5px;font-weight:bold;margin:18px 0 12px}.profile-author-link{cursor:pointer}.profile-author-link:hover{color:var(--gold)}.modal-back{position:fixed;inset:0;background:#0009;z-index:40;display:grid;place-items:center;padding:18px}.modal{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.edit-form{display:grid;gap:12px}.edit-form textarea{min-height:90px;resize:vertical}
+.modal-back{position:fixed;inset:0;background:#0009;z-index:40;display:grid;place-items:center;padding:18px}.modal{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.edit-form{display:grid;gap:12px}.edit-form textarea{min-height:90px;resize:vertical}
 @media(max-width:900px){.layout{grid-template-columns:190px minmax(0,1fr)}.rightcol{display:none}}
-@media(max-width:650px){.top{height:60px;padding:0 13px}.brand{font-size:12px}.logo{width:35px;height:35px}.top-user span{display:none}.wrap{padding:14px 10px}.hero{padding:20px}.layout{display:block}.leftcol{display:none}.post,.composer{padding:13px}.auth-screen{min-height:calc(100vh - 60px)}.post-actions{gap:2px}.action{padding:7px 6px;font-size:12px}}
+@media(max-width:650px){.top{height:60px;padding:0 9px;gap:6px}.brand{font-size:11px;gap:7px}.brand small{font-size:8px;letter-spacing:1.2px}.logo{width:33px;height:33px}.top-actions{gap:5px}.top-user span{display:none}.top-actions .btn{padding:8px 9px;font-size:11px}.wrap{padding:14px 10px}.hero{padding:20px}.layout{display:block}.leftcol{display:none}.post,.composer{padding:13px}.auth-screen{min-height:calc(100vh - 60px)}.post-actions{gap:2px}.action{padding:7px 6px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -28,6 +28,7 @@
   <a class="brand" href="#"><div class="logo">AMT</div><div>AMT PIONEER HUB<small>CONNECT • SHARE • BUILD</small></div></a>
   <div class="top-actions">
     <div id="topUser" class="top-user hidden"><div id="topAvatar" class="avatar sm">A</div><span id="topName"></span></div>
+    <button id="topProfileBtn" class="btn ghost hidden" type="button">My Profile</button>
     <button id="logoutBtn" class="btn ghost hidden">Log out</button>
     <button id="topLoginBtn" class="btn">Log in</button>
   </div>
@@ -52,14 +53,13 @@
 </section>
 
 <main id="appScreen" class="wrap hidden">
-  <section class="hero" id="hero"><div class="eyebrow">WELCOME TO THE COMMUNITY</div><h1>Connect. Share. <span>Build Together.</span></h1><p>A social home for AMT Pioneers to share ideas, celebrate progress and grow together.</p></section>
-  <section id="profilePage" class="profile-page hidden"><div id="profileCover" class="profile-cover"></div><div class="profile-identity"><div id="profileAvatar" class="avatar">P</div><div><h2 id="profileDisplayName">Pioneer</h2><div id="profileUsername" class="muted">@pioneer</div></div><div class="profile-tools"><button id="profileBackBtn" class="btn ghost">← Home feed</button><button id="profileEditBtn" class="btn gold hidden">Edit profile</button></div></div><div class="profile-details"><p id="profileBio"></p><div class="profile-feed-title">POSTS BY THIS PIONEER</div><div id="profilePosts"></div></div></section>
-  <div class="layout" id="homeLayout">
+  <section class="hero"><div class="eyebrow">WELCOME TO THE COMMUNITY</div><h1>Connect. Share. <span>Build Together.</span></h1><p>A social home for AMT Pioneers to share ideas, celebrate progress and grow together.</p></section>
+  <div class="layout">
     <aside class="leftcol">
       <div class="sidebox">
         <div class="profile-mini"><div id="sideAvatar" class="avatar">A</div><div><strong id="sideName">Pioneer</strong><small id="sideHandle">@pioneer</small></div></div>
         <div style="height:12px"></div>
-        <button id="viewMyProfileBtn" class="btn ghost" style="width:100%;margin-bottom:8px">View profile</button><button id="editProfileBtn" class="btn ghost" style="width:100%">Edit profile</button>
+        <button id="editProfileBtn" class="btn ghost" style="width:100%">Edit profile</button>
       </div>
       <div class="sidebox">
         <div class="side-title">YOUR HUB</div>
@@ -100,8 +100,6 @@
       <label>Bio<textarea id="editBio" maxlength="250" placeholder="Tell the community about yourself"></textarea></label>
       <label class="file-label">＋ Choose profile photo<input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
       <img id="avatarPreview" class="preview" alt="Profile preview">
-      <label class="file-label">＋ Choose cover photo<input id="coverFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
-      <img id="coverPreview" class="preview" alt="Cover photo preview">
       <div id="profileMessage" class="message"></div><button class="btn gold" type="submit">Save profile</button>
     </form>
   </div>
@@ -111,7 +109,7 @@
 const API_BASE = "https://amt-pioneer-hub.onrender.com";
 const TOKEN_KEY = "amt_pioneer_hub_token";
 let token = localStorage.getItem(TOKEN_KEY) || "";
-let currentUser = null, authMode = "login", selectedPostImage = null, selectedAvatar = null, selectedCover = null, oldestPostId = null;
+let currentUser = null, authMode = "login", selectedPostImage = null, selectedAvatar = null, oldestPostId = null;
 const $ = id => document.getElementById(id);
 const api = async (path, options = {}) => {
   const headers = { ...(options.headers || {}) };
@@ -140,11 +138,11 @@ function setAuthMode(mode) {
 }
 function showAuth() {
   $("authScreen").classList.remove("hidden");$("appScreen").classList.add("hidden");$("topLoginBtn").classList.remove("hidden");
-  $("topUser").classList.add("hidden");$("logoutBtn").classList.add("hidden");
+  $("topUser").classList.add("hidden");$("logoutBtn").classList.add("hidden");$("topProfileBtn").classList.add("hidden");
 }
 function showApp() {
   $("authScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");$("topLoginBtn").classList.add("hidden");
-  $("topUser").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");
+  $("topUser").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");$("topProfileBtn").classList.remove("hidden");
   $("topName").textContent=currentUser.displayName;
   $("topAvatar").innerHTML=currentUser.avatar?`<img src="${currentUser.avatar}" alt="">`:escapeHTML(initials(currentUser.displayName));
   $("sideAvatar").innerHTML=currentUser.avatar?`<img src="${currentUser.avatar}" alt="">`:escapeHTML(initials(currentUser.displayName));
@@ -161,7 +159,7 @@ async function fileToDataURL(file) {
 function renderPost(post) {
   const author=post.author||{};
   return `<article class="post" id="post-${post.id}">
-    <div class="post-head">${avatarHTML(author,true)}<div class="post-author"><strong class="profile-author-link" data-profile="${escapeHTML(author.username||"")}">${escapeHTML(author.displayName||author.username||"Pioneer")}</strong><small><span class="profile-author-link" data-profile="${escapeHTML(author.username||"")}">@${escapeHTML(author.username||"member")}</span> · ${escapeHTML(timeLabel(post.createdAt))}</small></div>
+    <div class="post-head">${avatarHTML(author,true)}<div class="post-author"><strong>${escapeHTML(author.displayName||author.username||"Pioneer")}</strong><small>@${escapeHTML(author.username||"member")} · ${escapeHTML(timeLabel(post.createdAt))}</small></div>
     ${String(author.id)===String(currentUser.id)||currentUser.role==="admin"?`<button class="action" data-delete="${post.id}" aria-label="Delete post">⋯</button>`:""}</div>
     ${post.body?`<div class="post-body">${escapeHTML(post.body)}</div>`:""}
     ${post.image?`<img class="post-image" src="${post.image}" alt="Community post image" loading="lazy">`:""}
@@ -173,8 +171,6 @@ function renderPost(post) {
     <div class="comments hidden" id="comments-${post.id}"><div class="comment-list" id="comment-list-${post.id}"></div><form class="comment-form" data-comment-form="${post.id}"><input maxlength="500" placeholder="Write a comment..." required><button class="btn" type="submit">Send</button></form></div>
   </article>`;
 }
-function showHomeView(){$("profilePage").classList.add("hidden");$("homeLayout").classList.remove("hidden");$("hero").classList.remove("hidden");}
-async function openProfile(username){try{const d=await api(`/api/users/${encodeURIComponent(username)}`),p=d.profile;$("homeLayout").classList.add("hidden");$("hero").classList.add("hidden");$("profilePage").classList.remove("hidden");$("profileCover").style.backgroundImage=p.cover?`url("${p.cover}")`:"";$("profileAvatar").innerHTML=p.avatar?`<img src="${p.avatar}" alt="">`:escapeHTML(initials(p.displayName));$("profileDisplayName").textContent=p.displayName;$("profileUsername").textContent=`@${p.username}`;$("profileBio").textContent=p.bio||"This Pioneer has not added a bio yet.";$("profileEditBtn").classList.toggle("hidden",String(p.id)!==String(currentUser.id));$("profilePosts").innerHTML=d.posts.length?d.posts.map(renderPost).join(""):`<div class="empty">No posts from this Pioneer yet.</div>`;window.scrollTo({top:0,behavior:"smooth"});}catch(e){alert(e.message);}}
 async function loadFeed(append=false) {
   $("feedMessage").classList.add("hidden");
   try {
@@ -235,6 +231,7 @@ $("authForm").addEventListener("submit",async e=>{
 $("switchAuth").addEventListener("click",()=>setAuthMode(authMode==="login"?"register":"login"));
 $("topLoginBtn").addEventListener("click",()=>{setAuthMode("login");window.scrollTo(0,0);});
 $("logoutBtn").addEventListener("click",()=>{token="";currentUser=null;localStorage.removeItem(TOKEN_KEY);showAuth();setAuthMode("login");});
+$("topProfileBtn").addEventListener("click",()=>openProfile(currentUser.username));
 $("postImage").addEventListener("change",async e=>{
   $("postMessage").textContent="";
   try{selectedPostImage=await fileToDataURL(e.target.files[0]);$("imagePreview").src=selectedPostImage||"";$("imagePreview").style.display=selectedPostImage?"block":"none";}
@@ -249,9 +246,7 @@ $("publishBtn").addEventListener("click",async()=>{
   finally{$("publishBtn").disabled=false;}
 });
 $("feed").addEventListener("click",async e=>{
-  const profile=e.target.closest("[data-profile]");
   const react=e.target.closest("[data-react]"),comments=e.target.closest("[data-comments]"),del=e.target.closest("[data-delete]"),share=e.target.closest("[data-share]");
-  if(profile){openProfile(profile.dataset.profile);return;}
   if(share){await sharePost(share.dataset.share,share);return;}
   if(react){try{const data=await api(`/api/posts/${react.dataset.react}/react`,{method:"POST",body:"{}"});react.classList.toggle("liked",data.reacted);react.innerHTML=`${data.reacted?"♥ Liked":"♡ Like"} · ${data.reactionCount}`;}catch(err){alert(err.message);}}
   if(comments){const id=comments.dataset.comments,panel=$(`comments-${id}`);panel.classList.toggle("hidden");if(!panel.classList.contains("hidden")){try{await loadComments(id);}catch(err){alert(err.message);}}}
@@ -265,22 +260,20 @@ $("feed").addEventListener("submit",async e=>{
   catch(err){alert(err.message);}finally{button.disabled=false;}
 });
 $("loadMoreBtn").addEventListener("click",()=>loadFeed(true));
-$("feedNav").addEventListener("click",e=>{e.preventDefault();showHomeView();oldestPostId=null;loadFeed(false);});
-$("viewMyProfileBtn").addEventListener("click",()=>openProfile(currentUser.username));
-$("profileBackBtn").addEventListener("click",showHomeView);
-$("profileEditBtn").addEventListener("click",()=>$("editProfileBtn").click());
-$("profilePosts").addEventListener("click",async e=>{const profile=e.target.closest("[data-profile]");if(profile){openProfile(profile.dataset.profile);return;}const react=e.target.closest("[data-react]"),share=e.target.closest("[data-share]"),del=e.target.closest("[data-delete]"),comments=e.target.closest("[data-comments]");if(share){await sharePost(share.dataset.share,share);return;}if(react){try{const d=await api(`/api/posts/${react.dataset.react}/react`,{method:"POST",body:"{}"});react.classList.toggle("liked",d.reacted);react.innerHTML=`${d.reacted?"♥ Liked":"♡ Like"} · ${d.reactionCount}`;}catch(err){alert(err.message);}}if(comments){const id=comments.dataset.comments,panel=$(`comments-${id}`);panel.classList.toggle("hidden");if(!panel.classList.contains("hidden")){try{await loadComments(id);}catch(err){alert(err.message);}}}if(del&&confirm("Delete this post?")){try{await api(`/api/posts/${del.dataset.delete}`,{method:"DELETE"});del.closest(".post").remove();}catch(err){alert(err.message);}}});
-$("profilePosts").addEventListener("submit",async e=>{const f=e.target.closest("[data-comment-form]");if(!f)return;e.preventDefault();const i=f.querySelector("input"),body=i.value.trim();if(!body)return;try{await api(`/api/posts/${f.dataset.commentForm}/comments`,{method:"POST",body:JSON.stringify({body})});i.value="";await loadComments(f.dataset.commentForm);}catch(err){alert(err.message);}});
+$("feedNav").addEventListener("click",e=>{e.preventDefault();oldestPostId=null;loadFeed(false);});
 $("editProfileBtn").addEventListener("click",()=>{
-  $("editDisplayName").value=currentUser.displayName||"";$("editBio").value=currentUser.bio||"";selectedAvatar=null;selectedCover=null;$("avatarFile").value="";$("coverFile").value="";$("avatarPreview").style.display="none";$("coverPreview").style.display="none";$("profileMessage").textContent="";$("profileModal").classList.remove("hidden");
+  $("editDisplayName").value=currentUser.displayName||"";$("editBio").value=currentUser.bio||"";selectedAvatar=null;$("avatarFile").value="";$("avatarPreview").style.display="none";$("profileMessage").textContent="";$("profileModal").classList.remove("hidden");
 });
 $("closeModal").addEventListener("click",()=>$("profileModal").classList.add("hidden"));
 $("avatarFile").addEventListener("change",async e=>{
   try{selectedAvatar=await fileToDataURL(e.target.files[0]);$("avatarPreview").src=selectedAvatar||"";$("avatarPreview").style.display=selectedAvatar?"block":"none";}
   catch(err){selectedAvatar=null;e.target.value="";$("profileMessage").textContent=err.message;}
 });
-$("coverFile").addEventListener("change",async e=>{try{selectedCover=await fileToDataURL(e.target.files[0]);$("coverPreview").src=selectedCover||"";$("coverPreview").style.display=selectedCover?"block":"none";}catch(err){selectedCover=null;e.target.value="";$("profileMessage").textContent=err.message;}});
-$("profileForm").addEventListener("submit",async e=>{e.preventDefault();$("profileMessage").textContent="";try{const data=await api("/api/users/me",{method:"PATCH",body:JSON.stringify({displayName:$("editDisplayName").value.trim(),bio:$("editBio").value.trim(),avatar:selectedAvatar,cover:selectedCover})});currentUser=data.user;showApp();$("profileModal").classList.add("hidden");if(!$("profilePage").classList.contains("hidden"))await openProfile(currentUser.username);}catch(err){$("profileMessage").textContent=err.message;}});
+$("profileForm").addEventListener("submit",async e=>{
+  e.preventDefault();$("profileMessage").textContent="";
+  try{const data=await api("/api/users/me",{method:"PATCH",body:JSON.stringify({displayName:$("editDisplayName").value.trim(),bio:$("editBio").value.trim(),avatar:selectedAvatar})});currentUser=data.user;showApp();$("profileModal").classList.add("hidden");}
+  catch(err){$("profileMessage").textContent=err.message;}
+});
 $("year").textContent=new Date().getFullYear();
 (async()=>{
   setAuthMode("login");
