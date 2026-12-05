@@ -21,6 +21,8 @@
 .modal-back{position:fixed;inset:0;background:#0009;z-index:40;display:grid;place-items:center;padding:18px}.modal{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.edit-form{display:grid;gap:12px}.edit-form textarea{min-height:90px;resize:vertical}
 @media(max-width:900px){.layout{grid-template-columns:190px minmax(0,1fr)}.rightcol{display:none}}
 @media(max-width:650px){.top{height:60px;padding:0 13px}.brand{font-size:12px}.logo{width:35px;height:35px}.top-user span{display:none}.wrap{padding:14px 10px}.hero{padding:20px}.layout{display:block}.leftcol{display:none}.post,.composer{padding:13px}.composer-tool{padding:8px 10px;font-size:12px}.composer-hint{font-size:10px}.auth-screen{min-height:calc(100vh - 60px)}.post-actions{gap:2px}.action{padding:7px 6px;font-size:12px}}
+
+.nav-badge{margin-left:auto;background:#d7b568;color:#21190b;border-radius:20px;padding:2px 7px;font-size:10px;font-weight:bold}.hub-view h2{margin:5px 0 0;font-size:23px}.view-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:15px}.heading-actions{display:flex;gap:7px;flex-wrap:wrap}.messenger-layout{display:grid;grid-template-columns:minmax(150px, .8fr) minmax(0,1.4fr);gap:12px;min-height:480px}.conversation-list,.chat-panel,.notification-list{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px;min-width:0}.conversation-item{display:flex;align-items:center;gap:9px;padding:10px;border-radius:11px;cursor:pointer;border-bottom:1px solid var(--line)}.conversation-item.active,.conversation-item:hover{background:#28213a}.conversation-meta{min-width:0;flex:1}.conversation-meta strong,.conversation-meta small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.conversation-meta small{color:var(--muted);font-size:11px;margin-top:4px}.chat-panel{display:flex;flex-direction:column;min-height:480px}.chat-heading{font-weight:bold;padding:4px 3px 12px;border-bottom:1px solid var(--line)}.message-list{flex:1;overflow:auto;max-height:390px;padding:12px 2px;display:flex;flex-direction:column;gap:9px}.chat-bubble{max-width:85%;padding:10px 12px;border-radius:13px;background:#282337;align-self:flex-start;overflow-wrap:anywhere;font-size:13px;line-height:1.5}.chat-bubble.mine{align-self:flex-end;background:#4b3476}.chat-bubble small{display:block;color:#d0c6df;font-size:10px;margin-top:5px}.message-form{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:10px}.message-form input{min-width:0;flex:1;background:#100e18;border:1px solid var(--line);border-radius:10px;padding:11px;color:white}.notification-item{display:flex;gap:11px;align-items:flex-start;padding:13px 9px;border-bottom:1px solid var(--line);cursor:pointer}.notification-item.unread{background:#211b30}.notification-item p{margin:0;line-height:1.5;font-size:13px}.notification-item small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.notification-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);margin:6px 2px 0 auto;flex-shrink:0}.notification-item.read .notification-dot{visibility:hidden}@media(max-width:650px){.messenger-layout{grid-template-columns:1fr}.conversation-list{max-height:180px;overflow:auto}.chat-panel{min-height:400px}.view-heading{align-items:flex-start}.view-heading .btn{padding:8px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -64,11 +66,22 @@
         <a class="navitem active" href="#" id="feedNav">🏠 &nbsp; Home Feed</a>
         <div class="navitem">👥 &nbsp; Friends <small>Coming soon</small></div>
         <div class="navitem">🌐 &nbsp; Groups <small>Coming soon</small></div>
-        <div class="navitem">💬 &nbsp; Messages <small>Coming soon</small></div>
-        <div class="navitem">🔔 &nbsp; Notifications <small>Coming soon</small></div>
+        <a class="navitem" href="#" id="messagesNav">💬 &nbsp; Messages</a>
+        <a class="navitem" href="#" id="notificationsNav">🔔 &nbsp; Notifications <span id="notificationBadge" class="nav-badge hidden">0</span></a>
       </div>
     </aside>
     <section class="feedcol">
+      <section id="messagesView" class="hub-view hidden">
+        <div class="view-heading"><div><div class="eyebrow">PRIVATE CONVERSATIONS</div><h2>Messenger</h2></div><button id="refreshMessages" class="btn ghost">Refresh</button></div>
+        <div class="messenger-layout"><div class="conversation-list" id="conversationList"><div class="empty">Your conversations will appear here.</div></div>
+        <div class="chat-panel"><div id="chatHeading" class="chat-heading">Choose a conversation</div><div id="messageList" class="message-list"><div class="empty">Select a Pioneer to open your chat.</div></div>
+        <form id="messageForm" class="message-form"><input id="messageInput" maxlength="2000" placeholder="Write a message..." autocomplete="off" disabled required><button class="btn gold" type="submit" disabled id="sendMessageBtn">Send</button></form><div id="messageStatus" class="message"></div></div></div>
+      </section>
+      <section id="notificationsView" class="hub-view hidden">
+        <div class="view-heading"><div><div class="eyebrow">YOUR ACTIVITY</div><h2>Notifications</h2></div><div class="heading-actions"><button id="markAllRead" class="btn ghost">Mark all read</button><button id="refreshNotifications" class="btn ghost">Refresh</button></div></div>
+        <div id="notificationList" class="notification-list"><div class="empty">No notifications yet.</div></div><div id="notificationStatus" class="message"></div>
+      </section>
+      <section id="homeView" class="hub-view">
       <div class="composer">
         <div class="composer-head"><div id="composerAvatar" class="avatar">A</div><strong id="composerPrompt">What's on your mind?</strong></div>
         <textarea id="postBody" maxlength="2000" placeholder="Share an update with AMT Pioneers..."></textarea>
@@ -85,6 +98,7 @@
       </div>
       <div id="feedMessage" class="notice hidden"></div><div id="feed"></div>
       <div id="loadMoreWrap" class="hidden" style="text-align:center;margin:12px"><button id="loadMoreBtn" class="btn ghost">Load older posts</button></div>
+      </section>
     </section>
     <aside class="rightcol">
       <div class="sidebox"><div class="side-title">ABOUT AMT HUB</div><p class="right-note">A community platform for sharing knowledge, updates and ideas. Be respectful, protect your privacy and help keep the Hub welcoming.</p></div>
@@ -112,6 +126,7 @@ const API_BASE = "https://amt-pioneer-hub.onrender.com";
 const TOKEN_KEY = "amt_pioneer_hub_token";
 let token = localStorage.getItem(TOKEN_KEY) || "";
 let currentUser = null, authMode = "login", selectedPostImage = null, selectedAvatar = null, oldestPostId = null;
+let activeConversationId = null, conversationsCache = [], notificationPoll = null;
 const $ = id => document.getElementById(id);
 const api = async (path, options = {}) => {
   const headers = { ...(options.headers || {}) };
@@ -151,7 +166,7 @@ function showApp() {
   $("composerAvatar").innerHTML=currentUser.avatar?`<img src="${currentUser.avatar}" alt="">`:escapeHTML(initials(currentUser.displayName));
   $("sideName").textContent=currentUser.displayName;$("sideHandle").textContent=`@${currentUser.username}`;
 }
-async function loadMe() { const data=await api("/api/auth/me");currentUser=data.user;showApp();await loadFeed(false);await openSharedPostFromUrl(); }
+async function loadMe() { const data=await api("/api/auth/me");currentUser=data.user;showApp();await loadFeed(false);await openSharedPostFromUrl();await refreshNotificationBadge();startNotificationPolling(); }
 async function fileToDataURL(file) {
   if(!file)return null;
   if(!["image/png","image/jpeg","image/webp","image/gif"].includes(file.type))throw new Error("Choose a PNG, JPG, WEBP or GIF image.");
@@ -198,6 +213,40 @@ async function loadComments(postId) {
   const data=await api(`/api/posts/${postId}/comments`),list=$(`comment-list-${postId}`);
   list.innerHTML=data.comments.length?data.comments.map(c=>`<div class="comment">${avatarHTML(c.author,true)}<div class="comment-text"><strong>${escapeHTML(c.author.displayName)} · @${escapeHTML(c.author.username)}</strong>${escapeHTML(c.body)}</div></div>`).join(""):`<div class="muted" style="font-size:12px">No comments yet. Start the conversation.</div>`;
 }
+function showHubView(view){
+  ["homeView","messagesView","notificationsView"].forEach(id=>$(id).classList.toggle("hidden",id!==view));
+  ["feedNav","messagesNav","notificationsNav"].forEach(id=>$(id).classList.toggle("active",(view==="homeView"&&id==="feedNav")||(view==="messagesView"&&id==="messagesNav")||(view==="notificationsView"&&id==="notificationsNav")));
+  if(view==="messagesView")loadConversations();if(view==="notificationsView")loadNotifications();
+}
+function startNotificationPolling(){if(notificationPoll)clearInterval(notificationPoll);notificationPoll=setInterval(()=>refreshNotificationBadge().catch(()=>{}),30000);}
+async function refreshNotificationBadge(){try{const d=await api("/api/notifications?limit=30");const n=Number(d.unreadCount||0);const b=$("notificationBadge");b.textContent=n>99?"99+":String(n);b.classList.toggle("hidden",n<1);}catch(e){}}
+async function loadConversations(){
+  const box=$("conversationList");box.innerHTML='<div class="muted" style="padding:12px">Loading conversations...</div>';
+  try{const d=await api("/api/conversations");conversationsCache=d.conversations||[];
+    if(!conversationsCache.length){box.innerHTML='<div class="empty">No conversations yet. Find a Pioneer in the community search when available, or start a conversation from a member profile.</div>';return;}
+    box.innerHTML=conversationsCache.map(c=>{const peer=c.peer||{};return `<div class="conversation-item ${String(c.id)===String(activeConversationId)?"active":""}" data-conversation="${c.id}">${avatarHTML({displayName:peer.displayName,avatar:peer.avatar},true)}<div class="conversation-meta"><strong>${escapeHTML(peer.displayName||peer.username||"Pioneer")}</strong><small>${escapeHTML(c.last_message||"Start a conversation")}</small></div></div>`;}).join("");
+    if(activeConversationId&&conversationsCache.some(c=>String(c.id)===String(activeConversationId)))await openConversation(activeConversationId);
+  }catch(e){box.innerHTML=`<div class="empty">${escapeHTML(e.message)}</div>`;}
+}
+async function openConversation(id){
+  activeConversationId=id;const c=conversationsCache.find(x=>String(x.id)===String(id));const peer=c?.peer||{};
+  $("chatHeading").textContent=peer.displayName||peer.username||"Conversation";$("messageInput").disabled=false;$("sendMessageBtn").disabled=false;
+  document.querySelectorAll(".conversation-item").forEach(el=>el.classList.toggle("active",String(el.dataset.conversation)===String(id)));
+  const list=$("messageList");list.innerHTML='<div class="muted">Loading messages...</div>';
+  try{const d=await api(`/api/conversations/${id}/messages`);list.innerHTML=(d.messages||[]).map(m=>`<div class="chat-bubble ${String(m.sender.id)===String(currentUser.id)?"mine":""}">${escapeHTML(m.body)}<small>${escapeHTML(m.sender.displayName||m.sender.username||"Pioneer")} · ${escapeHTML(timeLabel(m.createdAt))}</small></div>`).join("")||'<div class="empty">Say hello and start the conversation.</div>';list.scrollTop=list.scrollHeight;}
+  catch(e){list.innerHTML=`<div class="empty">${escapeHTML(e.message)}</div>`;}
+}
+async function loadNotifications(){
+  const box=$("notificationList");box.innerHTML='<div class="muted" style="padding:12px">Loading notifications...</div>';
+  try{const d=await api("/api/notifications?limit=50");const rows=d.notifications||[];
+    box.innerHTML=rows.length?rows.map(n=>`<div class="notification-item ${n.isRead?"read":"unread"}" data-notification="${n.id}"><div class="avatar sm">${escapeHTML((n.actor?.displayName||"A").slice(0,1).toUpperCase())}</div><div style="flex:1;min-width:0"><p>${escapeHTML(n.message||"You have a new notification.")}</p><small>${escapeHTML(timeLabel(n.createdAt))}</small></div><span class="notification-dot"></span></div>`).join(""):'<div class="empty">You are all caught up. No notifications yet.</div>';
+    await refreshNotificationBadge();
+  }catch(e){box.innerHTML=`<div class="empty">${escapeHTML(e.message)}</div>`;}
+}
+async function createOrOpenConversation(userId){
+  try{const d=await api("/api/conversations",{method:"POST",body:JSON.stringify({userId:Number(userId)})});showHubView("messagesView");await loadConversations();await openConversation(d.conversationId);}
+  catch(e){alert(e.message);}
+}
 async function sharePost(postId, button) {
   const postElement=$(`post-${postId}`);
   const author=postElement?.querySelector(".post-author strong")?.textContent||"AMT Pioneer";
@@ -226,13 +275,13 @@ $("authForm").addEventListener("submit",async e=>{
   $("authSubmit").disabled=true;
   try {
     const data=await api(`/api/auth/${authMode==="register"?"register":"login"}`,{method:"POST",body:JSON.stringify(payload)});
-    token=data.token;localStorage.setItem(TOKEN_KEY,token);currentUser=data.user;showApp();await loadFeed(false);await openSharedPostFromUrl();
+    token=data.token;localStorage.setItem(TOKEN_KEY,token);currentUser=data.user;showApp();await loadFeed(false);await openSharedPostFromUrl();await refreshNotificationBadge();startNotificationPolling();
   } catch(err){$("authMessage").textContent=err.message;}
   finally{$("authSubmit").disabled=false;}
 });
 $("switchAuth").addEventListener("click",()=>setAuthMode(authMode==="login"?"register":"login"));
 $("topLoginBtn").addEventListener("click",()=>{setAuthMode("login");window.scrollTo(0,0);});
-$("logoutBtn").addEventListener("click",()=>{token="";currentUser=null;localStorage.removeItem(TOKEN_KEY);showAuth();setAuthMode("login");});
+$("logoutBtn").addEventListener("click",()=>{if(notificationPoll)clearInterval(notificationPoll);notificationPoll=null;token="";currentUser=null;activeConversationId=null;localStorage.removeItem(TOKEN_KEY);showAuth();setAuthMode("login");});
 $("postImage").addEventListener("change",async e=>{
   $("postMessage").textContent="";
   try{selectedPostImage=await fileToDataURL(e.target.files[0]);$("imagePreview").src=selectedPostImage||"";$("imagePreview").style.display=selectedPostImage?"block":"none";}
@@ -260,8 +309,17 @@ $("feed").addEventListener("submit",async e=>{
   try{await api(`/api/posts/${form.dataset.commentForm}/comments`,{method:"POST",body:JSON.stringify({body})});input.value="";await loadComments(form.dataset.commentForm);const countBtn=form.closest(".post").querySelector("[data-comments]");const m=countBtn.textContent.match(/\d+/);countBtn.textContent=`💬 Comments · ${Number(m?m[0]:0)+1}`;}
   catch(err){alert(err.message);}finally{button.disabled=false;}
 });
+$("messagesNav").addEventListener("click",e=>{e.preventDefault();showHubView("messagesView");});
+$("notificationsNav").addEventListener("click",e=>{e.preventDefault();showHubView("notificationsView");});
+$("feedNav").addEventListener("click",e=>{e.preventDefault();showHubView("homeView");oldestPostId=null;loadFeed(false);});
+$("refreshMessages").addEventListener("click",loadConversations);
+$("conversationList").addEventListener("click",e=>{const item=e.target.closest("[data-conversation]");if(item)openConversation(item.dataset.conversation);});
+$("messageForm").addEventListener("submit",async e=>{e.preventDefault();const body=$("messageInput").value.trim();if(!body||!activeConversationId)return;$("sendMessageBtn").disabled=true;try{await api(`/api/conversations/${activeConversationId}/messages`,{method:"POST",body:JSON.stringify({body})});$("messageInput").value="";await openConversation(activeConversationId);await loadConversations();}catch(err){$("messageStatus").textContent=err.message;}finally{$("sendMessageBtn").disabled=false;}});
+$("refreshNotifications").addEventListener("click",loadNotifications);
+$("markAllRead").addEventListener("click",async()=>{try{await api("/api/notifications/read-all",{method:"POST",body:"{}"});await loadNotifications();}catch(e){$("notificationStatus").textContent=e.message;}});
+$("notificationList").addEventListener("click",async e=>{const item=e.target.closest("[data-notification]");if(!item)return;try{await api(`/api/notifications/${item.dataset.notification}/read`,{method:"POST",body:"{}"});item.classList.remove("unread");item.classList.add("read");await refreshNotificationBadge();}catch(err){$("notificationStatus").textContent=err.message;}});
 $("loadMoreBtn").addEventListener("click",()=>loadFeed(true));
-$("feedNav").addEventListener("click",e=>{e.preventDefault();oldestPostId=null;loadFeed(false);});
+
 $("editProfileBtn").addEventListener("click",()=>{
   $("editDisplayName").value=currentUser.displayName||"";$("editBio").value=currentUser.bio||"";selectedAvatar=null;$("avatarFile").value="";$("avatarPreview").style.display="none";$("profileMessage").textContent="";$("profileModal").classList.remove("hidden");
 });
