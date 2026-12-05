@@ -14,7 +14,7 @@ const app = express();
 const httpServer = http.createServer(app);
 app.set("trust proxy", 1);
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
-app.use(express.json({ limit: "14mb" }));
+app.use(express.json({ limit: "20mb" }));
 
 const allowedOrigins = (process.env.FRONTEND_URL || "https://amtpioneerhub.github.io")
   .split(",").map(v => v.trim()).filter(Boolean);
@@ -64,7 +64,8 @@ function validImageData(value, maxBytes = 5 * 1024 * 1024) {
   if (value == null || value === "") return true;
   if (typeof value !== "string") return false;
   if (!/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(value)) return false;
-  return Buffer.byteLength(value, "utf8") <= maxBytes;
+  const base64 = value.slice(value.indexOf(",") + 1);
+  return Buffer.from(base64, "base64").length <= maxBytes;
 }
 function publicUser(row) {
   return {
@@ -270,7 +271,7 @@ app.post("/api/posts", authenticate, writeLimiter, async (req, res) => {
     const body = cleanText(req.body.body, 2000);
     const image = req.body.image || null;
     if (!body && !image) return res.status(400).json({ success: false, message: "Write something or attach an image." });
-    if (!validImageData(image, 2 * 1024 * 1024)) return res.status(400).json({ success: false, message: "Post image must be under 2 MB." });
+    if (!validImageData(image, 5 * 1024 * 1024)) return res.status(400).json({ success: false, message: "Post image must be 5 MB or smaller." });
     const result = await pool.query(
       `INSERT INTO posts (user_id, body, image_data) VALUES ($1,$2,$3) RETURNING id, body, image_data, created_at`,
       [req.user.id, body, image]
