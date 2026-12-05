@@ -83,7 +83,9 @@ function safeProfile(row) {
 }
 function postObject(row) {
   return {
-    id: row.id, body: row.body, image: row.image_data, createdAt: row.created_at,
+    id: row.id, body: row.body, image: row.image_data,
+    images: Array.isArray(row.images_data) && row.images_data.length ? row.images_data : (row.image_data ? [row.image_data] : []),
+    createdAt: row.created_at,
     author: { id: row.author_id, username: row.username, displayName: row.display_name, avatar: row.avatar_data },
     reactionCount: row.reaction_count || 0, reacted: Boolean(row.reacted),
     commentCount: row.comment_count || 0, shareCount: row.share_count || 0,
@@ -91,7 +93,7 @@ function postObject(row) {
   };
 }
 const POST_SELECT = `
-  SELECT p.id, p.body, p.image_data, p.created_at,
+  SELECT p.id, p.body, p.image_data, p.images_data, p.created_at,
     u.id AS author_id, u.username, u.display_name, u.avatar_data,
     (SELECT COUNT(*)::int FROM post_reactions r WHERE r.post_id = p.id) AS reaction_count,
     EXISTS(SELECT 1 FROM post_reactions r WHERE r.post_id = p.id AND r.user_id = $1) AS reacted,
@@ -269,16 +271,27 @@ app.get("/api/posts/:id", authenticate, async (req, res) => {
 app.post("/api/posts", authenticate, writeLimiter, async (req, res) => {
   try {
     const body = cleanText(req.body.body, 2000);
-    const image = req.body.image || null;
-    if (!body && !image) return res.status(400).json({ success: false, message: "Write something or attach an image." });
-    if (!validImageData(image, 5 * 1024 * 1024)) return res.status(400).json({ success: false, message: "Post image must be 5 MB or smaller." });
+    // Accept the new images[] format and the old image field for compatibility.
+    const images = Array.isArray(req.body.images)
+      ? req.body.images
+      : (req.body.image ? [req.body.image] : []);
+    if (images.length > 10) return res.status(400).json({ success:false, message:"You can attach up to 10 photos in one post." });
+    if (!body && !images.length) return res.status(400).json({ success: false, message: "Write something or attach photos." });
+    if (!images.every(img => validImageData(img, 5 * 1024 * 1024)))
+      return res.status(400).json({ success:false, message:"Each photo must be PNG, JPG, WEBP or GIF and 5 MB or smaller." });
+    const imageBytes = Buffer.byteLength(JSON.stringify(images), "utf8");
+    if (imageBytes > 15 * 1024 * 1024)
+      return res.status(413).json({ success:false, message:"The combined photos are too large. Please select fewer photos or smaller images (15 MB total after compression)." });
+    const legacyImage = images[0] || null;
     const result = await pool.query(
-      `INSERT INTO posts (user_id, body, image_data) VALUES ($1,$2,$3) RETURNING id, body, image_data, created_at`,
-      [req.user.id, body, image]
+      `INSERT INTO posts (user_id, body, image_data, images_data)
+       VALUES ($1,$2,$3,$4::jsonb)
+       RETURNING id, body, image_data, images_data, created_at`,
+      [req.user.id, body, legacyImage, JSON.stringify(images)]
     );
     const u = await userById(req.user.id), p = result.rows[0];
     res.status(201).json({ success: true, post: {
-      id:p.id, body:p.body, image:p.image_data, createdAt:p.created_at,
+      id:p.id, body:p.body, image:p.image_data, images:p.images_data || images, createdAt:p.created_at,
       author:{id:u.id,username:u.username,displayName:u.display_name,avatar:u.avatar_data},
       reactionCount:0,reacted:false,commentCount:0,shareCount:0,shared:false
     }});
@@ -557,7 +570,7 @@ async function startServer(){
   await pool.query(`
     CREATE TABLE IF NOT EXISTS posts (
       id BIGSERIAL PRIMARY KEY,user_id BIGINT NOT NULL REFERENCES users(id),
-      body VARCHAR(2000) NOT NULL DEFAULT '',image_data TEXT,
+      body VARCHAR(2000) NOT NULL DEFAULT '',image_data TEXT,images_data JSONB NOT NULL DEFAULT '[]'::jsonb,
       is_deleted BOOLEAN NOT NULL DEFAULT FALSE,created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )`);
   await pool.query(`
@@ -609,6 +622,7 @@ async function startServer(){
       user_id BIGINT NOT NULL REFERENCES users(id),body VARCHAR(400) NOT NULL,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )`);
+  await pool.query("ALTER TABLE posts ADD COLUMN IF NOT EXISTS images_data JSONB NOT NULL DEFAULT '[]'::jsonb");
   await pool.query("CREATE INDEX IF NOT EXISTS idx_posts_feed ON posts(id DESC) WHERE is_deleted=FALSE");
   await pool.query("CREATE INDEX IF NOT EXISTS idx_comments_post ON post_comments(post_id,id)");
   await pool.query("CREATE INDEX IF NOT EXISTS idx_reactions_post ON post_reactions(post_id)");
