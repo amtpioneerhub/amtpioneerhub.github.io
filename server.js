@@ -542,6 +542,16 @@ io.on("connection",socket=>{
     const r=await pool.query("SELECT id FROM live_sessions WHERE id=$1 AND status='active'",[id]);
     if(r.rowCount)socket.join(`live:${id}`);
   });
+  socket.on("live:reaction",async({liveId,reaction}={})=>{
+    const id=Number(liveId);
+    if(!Number.isSafeInteger(id)||id<1||!["like","heart"].includes(reaction))return;
+    if(!socket.rooms.has(`live:${id}`))return;
+    try{
+      const active=await pool.query("SELECT id FROM live_sessions WHERE id=$1 AND status='active'",[id]);
+      if(!active.rowCount)return;
+      io.to(`live:${id}`).emit("live:reaction",{liveId:id,reaction,username:cleanText(socket.user.username,24)});
+    }catch(err){console.error("Live reaction:",err.message);}
+  });
   socket.on("live:leave",({liveId}={})=>{const id=Number(liveId);if(Number.isSafeInteger(id))socket.leave(`live:${id}`);});
 });
 
